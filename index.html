@@ -7,69 +7,158 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tuition Entry">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f4f6fb">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<title>Tuition Entry</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Tuition Entry — Class Cycle &amp; Fee Tracker</title>
 <style>
 :root {
-  --bg: #ffffff;
+  --bg: #f4f6fb;
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.08), transparent 42%),
+             radial-gradient(circle at 92% 8%, rgba(5, 150, 105, 0.07), transparent 38%),
+             #f4f6fb;
   --card: #ffffff;
-  --fg: #111827;
-  --mute: #6b7280;
-  --line: #e5e7eb;
-  --ink: #111827;
-  --ink-2: #374151;
-  --ink-soft: #f9fafb;
+  --fg: #0f172a;
+  --mute: #64748b;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-soft: #f8fafc;
   --on: #ffffff;
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.1);
   --ok: #047857;
   --ok-soft: #ecfdf5;
   --due: #be123c;
   --due-soft: #fff1f2;
-  --shadow: 0 4px 16px rgba(17, 24, 39, 0.05);
-  --display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 22px 50px -12px rgba(15, 23, 42, 0.16);
+  --display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --body: 'Inter', system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 
 html[data-theme="dark"] {
-  --bg: #0b0f17;
-  --card: #121826;
-  --fg: #f3f4f6;
-  --mute: #9ca3af;
-  --line: #232c3d;
-  --ink: #f3f4f6;
-  --ink-2: #d1d5db;
-  --ink-soft: #1a2234;
-  --on: #0b0f17;
+  --bg: #080c14;
+  --bg-grad: radial-gradient(circle at 15% 0%, rgba(129, 140, 248, 0.13), transparent 45%),
+             radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.08), transparent 40%),
+             #080c14;
+  --card: #111827;
+  --fg: #f8fafc;
+  --mute: #94a3b8;
+  --line: #1e293b;
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --ink-soft: #172033;
+  --on: #080c14;
+  --accent: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.16);
   --ok: #34d399;
   --ok-soft: rgba(52, 211, 153, 0.14);
   --due: #fb7185;
-  --due-soft: rgba(251, 113, 133, 0.14);
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --due-soft: rgba(251, 113, 133, 0.15);
+  --shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 26px 60px -12px rgba(0, 0, 0, 0.75);
   color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
 html {
   background: var(--bg);
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
-  transition: background-color 0.25s ease;
 }
+
 body {
   margin: 0;
-  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-left, 0px)) calc(env(safe-area-inset-bottom, 0px) + 32px) max(16px, env(safe-area-inset-right, 0px));
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-left, 0px)) calc(env(safe-area-inset-bottom, 0px) + 36px) max(16px, env(safe-area-inset-right, 0px));
   min-height: 100vh;
-  background: var(--bg);
+  background: var(--bg-grad);
   color: var(--fg);
   font: 16px/1.45 var(--body);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.28s ease, color 0.28s ease;
 }
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.splash.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-box {
+  width: min(320px, calc(100vw - 32px));
+  padding: 28px 24px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  animation: splashPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.splash-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  animation: logoPulse 1.3s ease-in-out infinite alternate;
+}
+.splash-title {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.splash-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.splash-bar > i {
+  display: block;
+  height: 100%;
+  width: 35%;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: splashSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splashPop {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes logoPulse {
+  from { transform: scale(0.97); }
+  to { transform: scale(1.04); }
+}
+@keyframes splashSweep {
+  0% { width: 15%; transform: translateX(0); }
+  70% { width: 75%; }
+  100% { width: 100%; }
+}
+
 main {
   max-width: 560px;
   margin: 0 auto;
@@ -77,30 +166,26 @@ main {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: appOpen 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-@keyframes appOpen {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+body.ready main {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .topbar-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 .brand-header {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 .logo-mark {
   width: 48px;
@@ -109,19 +194,26 @@ main {
   border-radius: 15px;
   background: var(--card);
   box-shadow: var(--shadow);
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.22s ease;
 }
 .logo-mark:hover {
   transform: translateY(-1px) scale(1.03);
 }
-.theme-btn {
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   flex: 0 0 auto;
+}
+.icon-pill-btn {
   padding: 8px 12px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  box-shadow: var(--shadow);
 }
 
 h1, h2, h3 {
@@ -131,10 +223,12 @@ h1, h2, h3 {
   color: var(--fg);
 }
 h1 {
-  font-size: 1.55rem;
-  letter-spacing: -0.02em;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
-h2 { font-size: 1.15rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: 1.02rem; font-weight: 700; }
 p { margin: 0; }
 .mute { color: var(--mute); font-size: 0.85rem; }
 .ok { color: var(--ok); font-weight: 600; }
@@ -143,17 +237,19 @@ p { margin: 0; }
 button, input, select { font: inherit; color: inherit; }
 input, select {
   font-size: 16px;
-  background: var(--card);
+  background: var(--ink-soft);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 11px;
   padding: 9px 11px;
   width: 100%;
   min-width: 0;
-  transition: border-color 0.15s ease, background-color 0.25s ease;
+  transition: border-color 0.16s ease, background-color 0.22s ease, box-shadow 0.16s ease;
 }
 input:focus, select:focus {
   outline: none;
-  border-color: var(--ink);
+  background: var(--card);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 button {
@@ -163,7 +259,7 @@ button {
   padding: 10px 14px;
   cursor: pointer;
   font-weight: 500;
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 button:hover:not(:disabled) {
   background: var(--ink-soft);
@@ -171,17 +267,18 @@ button:hover:not(:disabled) {
 }
 button:active:not(:disabled) { transform: scale(0.98); }
 button.main {
-  background: var(--card);
+  background: var(--ink);
   border: 1.5px solid var(--ink);
-  color: var(--ink);
+  color: var(--on);
   font-weight: 600;
 }
 button.main:hover:not(:disabled) {
+  opacity: 0.92;
   background: var(--ink);
   color: var(--on);
 }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .card {
   background: var(--card);
@@ -192,19 +289,16 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   flex-direction: column;
   gap: 11px;
   box-shadow: var(--shadow);
-  animation: cardFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  animation: cardReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--line) 65%, var(--fg) 35%);
 }
 
-@keyframes cardFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .row {
@@ -218,9 +312,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   background: none;
   border: 0;
   padding: 0;
-  font: 700 1.2rem var(--display);
+  font: 700 1.18rem var(--display);
   text-align: left;
   color: var(--fg);
+  box-shadow: none;
 }
 .name:hover {
   background: transparent;
@@ -238,8 +333,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--ink);
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--accent), var(--ink));
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .view-switch {
@@ -301,7 +396,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .cal-day.today {
   border-width: 2px;
-  border-color: var(--fg);
+  border-color: var(--accent);
   font-weight: 700;
 }
 .cal-day.has-class {
@@ -323,7 +418,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--fg);
+  background: var(--accent);
 }
 .cal-day.selected .cal-dot { background: var(--on); }
 
@@ -331,17 +426,17 @@ ol { list-style: none; margin: 0; padding: 0; }
 a.wa {
   display: block;
   text-align: center;
-  background: var(--card);
+  background: var(--ok-soft);
   color: var(--ok);
   border: 1.5px solid var(--ok);
   border-radius: 12px;
   padding: 11px 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.12s ease;
 }
 a.wa:hover {
-  background: var(--ok-soft);
+  filter: brightness(0.97);
 }
 li { border-bottom: 1px solid var(--line); }
 li:last-child { border-bottom: 0; }
@@ -380,7 +475,7 @@ li > button:first-child:disabled { opacity: 0.42; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding-bottom: 10px;
+  padding-bottom: 6px;
 }
 label {
   font-size: 0.78rem;
@@ -416,27 +511,20 @@ label {
   flex: 1;
   border-radius: 999px;
   padding: 9px 16px;
-  background: var(--card);
+  background: var(--ink);
   border: 1.5px solid var(--ink);
-  color: var(--ink);
+  color: var(--on);
   font-weight: 600;
   font-size: 0.88rem;
-}
-.pill-save:hover {
-  background: var(--ink);
-  color: var(--on);
 }
 .pill-delete {
   border-radius: 999px;
   padding: 9px 16px;
-  background: var(--card);
+  background: var(--due-soft);
   border: 1.5px solid var(--due);
   color: var(--due);
   font-weight: 600;
   font-size: 0.88rem;
-}
-.pill-delete:hover {
-  background: var(--due-soft);
 }
 .pill-delete.confirm {
   background: var(--due);
@@ -452,6 +540,7 @@ label {
   border-radius: 12px;
   padding: 8px 12px;
   z-index: 5;
+  box-shadow: var(--shadow);
 }
 #msg:empty { display: none; }
 
@@ -461,10 +550,29 @@ label {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .splash { display: none; }
+  body.ready main { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-box">
+    <svg class="splash-logo" viewBox="0 0 64 64" fill="none">
+      <rect x="2" y="2" width="60" height="60" rx="17" fill="#4f46e5"/>
+      <rect x="15" y="14" width="26" height="35" rx="5" fill="#ffffff"/>
+      <path d="M21.5 23.5H34.5" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M21.5 30.5H31.5" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M21.5 37.5H27.5" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="44" cy="43" r="10.5" fill="#ecfdf5" stroke="#047857" stroke-width="2.4"/>
+      <path d="M39.8 43.1L42.8 46.1L48.4 40.3" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="splash-title">Tuition Entry</div>
+    <p class="mute">Loading class cycles &amp; ledger...</p>
+    <div class="splash-bar"><i></i></div>
+  </div>
+</div>
+
 <main>
   <div class="topbar-row">
     <header class="brand-header">
@@ -482,10 +590,15 @@ label {
         <p class="mute" id="today"></p>
       </div>
     </header>
-    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode">
-      <span id="theme-icon" aria-hidden="true">🌙</span>
-      <span id="theme-label">Dark</span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="icon-pill-btn" id="replay-splash" title="Replay opening animation" aria-label="Replay opening animation">
+        <span aria-hidden="true">✦</span>
+      </button>
+      <button type="button" class="icon-pill-btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
   </div>
   <p class="due" id="msg" role="status"></p>
   <div id="app"></div>
@@ -516,13 +629,31 @@ label {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
   });
 
-  // Dark mode setup
+  let splashTimer = null;
+  const runSplash = (ms = 850) => {
+    clearTimeout(splashTimer);
+    const splash = $('#splash');
+    const bar = splash.querySelector('.splash-bar > i');
+    document.body.classList.remove('ready');
+    splash.classList.remove('done');
+    if (bar) {
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+    }
+    splashTimer = setTimeout(() => {
+      splash.classList.add('done');
+      document.body.classList.add('ready');
+    }, ms);
+  };
+  $('#replay-splash').addEventListener('click', () => runSplash(750));
+
   const THEME_KEY = 'tuition-entry-theme';
   const applyTheme = mode => {
     const isDark = mode === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b0f17' : '#ffffff');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#080c14' : '#f4f6fb');
     $('#theme-icon').textContent = isDark ? '☀️' : '🌙';
     $('#theme-label').textContent = isDark ? 'Light' : 'Dark';
     try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
@@ -676,4 +807,171 @@ label {
   function list() {
     const switcher = `
       <div class="view-switch" role="tablist" aria-label="Views">
-        <button type="button"
+        <button type="button" role="tab" aria-selected="${tab === 'students'}" class="${tab === 'students' ? 'active' : ''}" data-tab="students">Students</button>
+        <button type="button" role="tab" aria-selected="${tab === 'calendar'}" class="${tab === 'calendar' ? 'active' : ''}" data-tab="calendar">Calendar</button>
+      </div>`;
+
+    if (tab === 'calendar') return switcher + calendarView();
+
+    const owing = students.reduce((n, s) => n + dues(s).length, 0);
+    return `${switcher}
+    <p class="${owing ? 'due' : 'mute'}" style="margin-bottom:4px">${owing ? owing + ' fee payment(s) pending' : 'No completed month is waiting for fees'}</p>
+    <div style="display:flex;flex-direction:column;gap:12px">${students.map(s => {
+      const c = current(s), n = classes(s).slice(c * SIZE).length, last = classes(s).at(-1), done = last && last.d === now().d;
+      return `<section class="card"><div class="row"><button class="name" data-open="${esc(s.id)}">${esc(s.name)} ›</button><span>${n}/${SIZE}</span></div>
+      <div class="bar"><i style="width:${n / SIZE * 100}%"></i></div>
+      <p><strong>${months(s, c)}</strong></p>
+      <p class="mute">${SIZE - n} classes left${last ? ' · last ' + dmy(last.d) : ''}</p>
+      ${dues(s).length ? `<p class="due">Fees due for ${months(s, dues(s)[0])}</p>${waButton(s, dues(s)[0])}` : paid(s, c) ? '<p class="ok">Fees paid</p>' : ''}
+      <button class="main" data-tick="${esc(s.id)}">${done ? '✓ Marked today · add another' : '☐ Mark today’s class'}</button></section>`;
+    }).join('')}</div>
+    <form class="card" id="add"><label for="newname">New student name<input id="newname" required maxlength="60"></label><button class="main">Add student</button></form>
+    <section class="card"><h2>Backup</h2><p class="mute">Your records are kept only on this phone. Save a backup to Files or WhatsApp every week.</p><button data-backup>Save backup</button><label>Restore from a backup file<input type="file" id="restore" accept=".json,application/json"></label></section>`;
+  }
+
+  function detail(s) {
+    const all = classes(s), max = Math.floor(all.length / SIZE); cycle = Math.min(cycle, max);
+    const start = cycle * SIZE, rows = all.slice(start, start + SIZE), p = paid(s, cycle);
+    const range = rows.length ? `${dmy(rows[0].d)} to ${dmy(rows.at(-1).d)}` : 'New month, no classes yet';
+    return `<div class="row"><button data-back>‹ All students</button><button data-copy>Copy for parents</button></div>
+    <section class="card"><h2>${esc(s.name)}</h2>
+    <div class="row"><button data-c="${cycle - 1}" ${cycle ? '' : 'disabled'}>‹</button><span><strong>${months(s, cycle)}</strong> · ${rows.length}/${SIZE}</span><button data-c="${cycle + 1}" ${cycle < max ? '' : 'disabled'}>›</button></div>
+    <p class="mute">${range}. Tap the empty box to mark a class. Tap a ticked class to edit or remove it.</p>
+    <ol>${[...Array(SIZE).keys()].map(i => {
+      const r = rows[i], idx = start + i, next = idx === all.length;
+      return `<li class="${r ? 'on' : ''}"><button ${r ? `data-edit="${idx}"` : next ? `data-tick="${esc(s.id)}"` : 'disabled'}><span>${i + 1}.</span><span class="box">${r ? '✓' : ''}</span><span>${r ? `${dmy(r.d)} <span class="mute">${day(r.d)}</span>` : next ? 'Mark class now' : ''}</span><span>${r ? time(r.t) : ''}</span></button>
+      ${r && edit === idx ? `<form class="date-edit-panel" id="fix"><div class="date-edit-fields"><label>Date<input type="date" id="ed" value="${esc(r.d)}" required></label><label>Time<input type="time" id="et" value="${esc(r.t || '')}"></label></div><div class="date-pill-actions"><button type="submit" class="pill-save">Save</button><button type="button" class="pill-delete${confirmDay ? ' confirm' : ''}" data-del="${idx}">${confirmDay ? 'Tap again to remove' : 'Remove class'}</button></div></form>` : ''}</li>`;
+    }).join('')}</ol></section>
+    <section class="card"><h3>Fees</h3>${p
+      ? `<p class="ok">Paid ${money(p.amount)} by ${esc(p.mode)} on ${dmy(p.d)}</p>`
+      : `<form class="form" id="pay"><label>Amount (₹)<input type="number" name="amount" min="1" step="1" required></label><label>Mode<select name="mode"><option>Cash</option><option>UPI</option><option>Bank transfer</option></select></label><button class="main" style="grid-column:1/-1">Mark fees paid</button></form>${rows.length >= SIZE ? waButton(s, cycle) : ''}`}
+      <button data-pdf>Share PDF sheet</button></section>
+    <section class="card"><h3>Student details</h3><form class="form" id="info"><label>Name<input name="name" value="${esc(s.name)}" required maxlength="60"></label><label>Parent’s WhatsApp number<input name="phone" type="tel" value="${esc(s.phone || '')}" placeholder="10-digit number"></label><button style="grid-column:1/-1">Save details</button></form></section>`;
+  }
+
+  function render() {
+    if (!loaded) load();
+    const s = students.find(x => x.id === open);
+    app.innerHTML = s ? detail(s) : list();
+  }
+
+  app.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tab) { tab = b.dataset.tab; render(); return; }
+    if (b.dataset.calnav) {
+      const m = calMonth + Number(b.dataset.calnav);
+      calYear += Math.floor(m / 12);
+      calMonth = ((m % 12) + 12) % 12;
+      render();
+      return;
+    }
+    if (b.dataset.calday) { selectedDay = b.dataset.calday; render(); return; }
+    if (b.dataset.open) { open = b.dataset.open; cycle = current(students.find(x => x.id === open) || {}); edit = null; confirmDay = false; render(); return; }
+    if (b.hasAttribute('data-back')) { open = null; edit = null; confirmDay = false; render(); return; }
+    if (b.dataset.c) { cycle = Number(b.dataset.c); edit = null; confirmDay = false; render(); return; }
+    if (b.dataset.edit !== undefined) {
+      const idx = Number(b.dataset.edit);
+      edit = edit === idx ? null : idx;
+      confirmDay = false;
+      render();
+      return;
+    }
+    if (b.dataset.del !== undefined) {
+      const idx = Number(b.dataset.del);
+      if (!confirmDay) { confirmDay = true; render(); return; }
+      const s = students.find(x => x.id === open); if (!s) return;
+      const nextClasses = classes(s).filter((_, i) => i !== idx);
+      edit = null; confirmDay = false;
+      await save({ ...s, classes: nextClasses });
+      return;
+    }
+    if (b.dataset.tick) {
+      const s = students.find(x => x.id === b.dataset.tick); if (!s) return;
+      const t = now();
+      const nextClasses = [...classes(s), { d: t.d, t: t.t }];
+      cycle = Math.max(0, Math.ceil(nextClasses.length / SIZE) - 1);
+      await save({ ...s, classes: nextClasses });
+      return;
+    }
+    if (b.hasAttribute('data-pdf')) {
+      const s = students.find(x => x.id === open); if (s) await pdf(s, cycle);
+      return;
+    }
+    if (b.hasAttribute('data-copy')) {
+      const s = students.find(x => x.id === open); if (!s) return;
+      const r = classes(s).slice(cycle * SIZE, (cycle + 1) * SIZE);
+      const lines = [
+        `${s.name} — ${months(s, cycle)} (${r.length}/${SIZE})`,
+        ...r.map((x, i) => `${i + 1}. ${dmy(x.d)} (${day(x.d)}) ${time(x.t)}`)
+      ];
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        $('#msg').textContent = 'Copied class list for parents.';
+      } catch {
+        $('#msg').textContent = 'Could not copy automatically.';
+      }
+      return;
+    }
+    if (b.hasAttribute('data-backup')) {
+      const blob = new Blob([JSON.stringify({ app: 'tuition-entry', exportedAt: new Date().toISOString(), students }, null, 2)], { type: 'application/json' });
+      await share(new File([blob], `tuition-entry-backup-${now().d}.json`, { type: 'application/json' }));
+    }
+  });
+
+  app.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (e.target.id === 'add') {
+      const name = $('#newname').value.trim(); if (!name) return;
+      await save({ id: String(Date.now()), name, phone: '', classes: [], payments: [] });
+      $('#newname').value = '';
+      return;
+    }
+    const s = students.find(x => x.id === open); if (!s) return;
+    if (e.target.id === 'fix' && edit !== null) {
+      const d = $('#ed').value, t = $('#et').value; if (!d) return;
+      const nextClasses = classes(s).map((cl, i) => i === edit ? { ...cl, d, t } : cl);
+      edit = null; confirmDay = false;
+      await save({ ...s, classes: nextClasses });
+      return;
+    }
+    if (e.target.id === 'pay') {
+      const fd = new FormData(e.target);
+      const amount = Number(fd.get('amount'));
+      const mode = String(fd.get('mode') || 'Cash');
+      if (!amount || amount <= 0) return;
+      const filtered = pays(s).filter(p => p.cycle !== cycle);
+      await save({ ...s, payments: [...filtered, { cycle, amount, mode, d: now().d }] });
+      return;
+    }
+    if (e.target.id === 'info') {
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      if (!name) return;
+      await save({ ...s, name, phone });
+    }
+  });
+
+  app.addEventListener('change', async e => {
+    if (e.target.id !== 'restore') return;
+    const file = e.target.files?.[0]; if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const list = Array.isArray(parsed) ? parsed : parsed?.students;
+      if (!Array.isArray(list)) throw new Error('Invalid format');
+      persist(list); students = list; open = null; edit = null;
+      $('#msg').textContent = 'Backup restored.';
+      render();
+    } catch {
+      $('#msg').textContent = 'Could not read that backup file.';
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  render();
+  runSplash(850);
+})();
+</script>
+</body>
+</html>
