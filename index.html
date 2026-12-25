@@ -3,120 +3,1723 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Editorial 20-class tuition cycle tracker, attendance ledger, WhatsApp fee reminders, and printable PDF sheets.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tuition Entry">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FAFAF9">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Tuition Entry — Class Cycle &amp; Fee Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<title>Tuition Entry — Class Cycle &amp; Fee Ledger</title>
 <style>
-:root{--bg:#fff;--fg:#334155;--mute:#6b7280;--line:#e5e7eb;--soft:#f4f5f7;--accent:#64748b;--on:#fff;--due:#a4606a;--due-soft:#f7eeef;color-scheme:light}
-html[data-theme="dark"]{--bg:#101114;--fg:#f3f4f6;--mute:#9ca3af;--line:#2a2d34;--soft:#1c1e23;--accent:#94a3b8;--on:#0b1b33;--due:#d59aa2;--due-soft:#2c2225;color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0px) 16px calc(env(safe-area-inset-bottom,0px) + 92px)}
-main{max-width:520px;margin:0 auto;padding-top:16px}
-#app,.stack{display:flex;flex-direction:column;gap:14px}
-h1,h2,h3,p{margin:0}h1{font-size:1.3rem}h2{font-size:1.2rem}h3{font-size:.95rem}
-.mute{color:var(--mute);font-size:.82rem}.due{color:var(--due)}
-button,input,select{font:inherit;color:inherit}
-button{min-height:40px;padding:8px 14px;border:0;border-radius:10px;background:var(--soft);font-weight:500;cursor:pointer}
-button.main{background:var(--accent);color:var(--on);font-weight:600}
-button.ghost{background:none;color:var(--accent);padding-inline:4px}
-button.icon{width:40px;padding:0;flex:none}
-button.danger{background:var(--due-soft);color:var(--due)}button.danger.confirm{background:var(--due);color:var(--bg)}
-button:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input,select{font-size:16px;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-input[type=file]{height:auto;padding:10px;font-size:.85rem}
-label{font-size:.78rem;color:var(--mute);display:flex;flex-direction:column;gap:4px;min-width:0}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.header-actions,.actions,.add{display:flex;gap:8px}.actions>*{flex:1}.add button{flex:none}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.card{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.tile>p:last-of-type{flex:1}
-.name{background:none;padding:0;min-height:28px;text-align:left;font-weight:600;overflow-wrap:anywhere}
-.big{font-size:1.7rem;font-weight:700;line-height:1.1}.big small{font-size:.85rem;color:var(--mute);font-weight:500}
-.bar{height:5px;border-radius:9px;background:var(--soft);overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent)}
-.tile button[data-tick],.tile a.wa{width:100%;font-size:.82rem;padding-inline:6px}
-a.wa{display:block;text-align:center;padding:9px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-weight:600;text-decoration:none}
-.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
-.tabs button{background:none;color:var(--mute);min-height:36px}.tabs button.active{background:var(--bg);color:var(--fg)}
-.nav{position:fixed;z-index:10;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
-.nav button{background:none;color:var(--mute);font-size:.75rem;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;padding:4px}
-.nav button span{font-size:1.15rem;line-height:1.2}.nav button.active{color:var(--accent)}
-.summary{background:var(--soft);border-radius:14px;padding:16px}
-.amount{font-size:1.8rem;font-weight:700}
-.line{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
-.line .name{display:block}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form>.full{grid-column:1/-1}
-.panel{display:flex;flex-direction:column;gap:10px}
-.tag{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--accent)}
-ol{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-li+li{border-top:1px solid var(--line)}
-li>button{width:100%;min-height:48px;display:grid;grid-template-columns:20px 22px 1fr 34px 68px;gap:8px;align-items:center;text-align:left;padding:8px 12px;border-radius:0;background:none;font-weight:400;font-variant-numeric:tabular-nums}
-li.on>button{color:var(--fg)}li.sel>button{background:var(--soft)}
-li .panel{padding:10px 12px 12px;background:var(--soft)}li .panel .actions button:not(.main):not(.confirm){background:var(--due-soft)}
-.num{font-size:.8rem;color:var(--mute)}.tm{text-align:right;white-space:nowrap;color:var(--mute);font-size:.85rem}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
-.cal-dow{font-size:.72rem;color:var(--mute)}
-.cal-day{aspect-ratio:1;min-width:0;min-height:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid transparent}
-.cal-day.has-class{background:var(--soft)}.cal-day.today{border-color:var(--accent)}.cal-day.selected{background:var(--accent);color:var(--on)}
-.cal-dots{display:flex;gap:2px;height:4px}.cal-dot{width:4px;height:4px;border-radius:50%;background:var(--accent)}.selected .cal-dot{background:var(--on)}
-#msg{position:sticky;top:8px;z-index:5;background:var(--fg);color:var(--bg);border-radius:10px;padding:9px 12px;margin-bottom:12px}#msg:empty{display:none}
-.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);transition:opacity .4s,visibility .4s}
-.splash.done{opacity:0;visibility:hidden;pointer-events:none}
-.splash-box{width:min(280px,80vw);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.splash-logo{width:64px;height:64px}.splash-title{font-size:1.35rem;font-weight:700}
-.splash-bar{width:100%;height:4px;background:var(--soft);overflow:hidden}.splash-bar>i{display:block;height:100%;background:var(--accent);animation:sweep .85s ease forwards}
-@keyframes sweep{from{width:10%}to{width:100%}}
-@media (prefers-reduced-motion:reduce){.splash{display:none}}
-.box{width:22px;height:22px;border:1.5px solid #b8bfcc;border-radius:7px;display:grid;place-items:center;font-size:.8rem;font-weight:700}
-.on .box{background:var(--accent);border-color:var(--accent);color:var(--on)}
-li>button:disabled{opacity:.5}
+/* =========================================================
+   HALLMARK-INSPIRED DESIGN SYSTEM — WARM PAPER / INK / #FC4C02
+   ========================================================= */
+:root {
+  --paper: #FAFAF9;
+  --paper-2: #F2F2F0;
+  --paper-3: #E9E9E6;
+  --surface: #FFFFFF;
+  --ink: #0F0F0E;
+  --ink-2: #3A3A37;
+  --muted: #6B6B66;
+  --line: #E4E4E0;
+  --line-2: #D4D4CF;
+
+  --accent: #FC4C02;
+  --accent-hover: #E14300;
+  --accent-soft: rgb(252 76 2 / 0.10);
+  --accent-ring: rgb(252 76 2 / 0.28);
+  --accent-ink: #C93A00;
+
+  --ok: #1F9D55;
+  --ok-soft: rgb(31 157 85 / 0.12);
+  --ok-ink: #13703B;
+  --bad: #E5484D;
+  --bad-soft: rgb(229 72 77 / 0.11);
+  --bad-ink: #B4232A;
+
+  --dark-bg: #0F0F0E;
+  --dark-paper: #121211;
+  --dark-raise: #1C1C1A;
+  --dark-raise-2: #262624;
+  --on-dark: #F5F5F3;
+  --on-dark-2: #C9C9C4;
+  --on-dark-muted: #8E8E88;
+  --on-dark-line: rgb(245 245 243 / 0.12);
+  --on-dark-line-2: rgb(245 245 243 / 0.22);
+  --accent-on-dark: #FF9A6B;
+  --ok-on-dark: #5BD38D;
+  --bad-on-dark: #FF878B;
+
+  --r: 14px;
+  --r-in: 8px;
+  --r-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgb(15 15 14 / 0.06), 0 0 0 1px rgb(15 15 14 / 0.06);
+  --shadow-2: 0 1px 2px rgb(15 15 14 / 0.05), 0 18px 40px -22px rgb(15 15 14 / 0.24), 0 0 0 1px rgb(15 15 14 / 0.06);
+  --shadow-card: 0 2px 4px rgb(15 15 14 / 0.06), 0 30px 60px -28px rgb(15 15 14 / 0.36), 0 0 0 1px rgb(15 15 14 / 0.08);
+  --shadow-dock: 0 4px 10px rgb(15 15 14 / 0.08), 0 24px 48px -18px rgb(15 15 14 / 0.30), 0 0 0 1px rgb(15 15 14 / 0.09);
+
+  --guide-v: rgb(252 76 2 / 0.13);
+  --guide-h: rgb(212 212 207 / 0.72);
+  --glow: rgb(252 76 2 / 0.11);
+
+  --font-brand: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.3, 1.35, 0.5, 1);
+
+  --nav-h: 68px;
+  --max-w: 1080px;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --paper: #0F0F0E;
+  --paper-2: #181816;
+  --paper-3: #222220;
+  --surface: #151513;
+  --ink: #F5F5F3;
+  --ink-2: #C9C9C4;
+  --muted: #8E8E88;
+  --line: rgb(245 245 243 / 0.11);
+  --line-2: rgb(245 245 243 / 0.20);
+
+  --accent: #FC4C02;
+  --accent-hover: #FF6220;
+  --accent-soft: rgb(252 76 2 / 0.16);
+  --accent-ring: rgb(252 76 2 / 0.36);
+  --accent-ink: #FF9A6B;
+
+  --ok: #5BD38D;
+  --ok-soft: rgb(31 157 85 / 0.18);
+  --ok-ink: #5BD38D;
+  --bad: #FF878B;
+  --bad-soft: rgb(229 72 77 / 0.18);
+  --bad-ink: #FF878B;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(245 245 243 / 0.08);
+  --shadow-2: 0 2px 6px rgb(0 0 0 / 0.4), 0 20px 44px -22px rgb(0 0 0 / 0.72), 0 0 0 1px rgb(245 245 243 / 0.08);
+  --shadow-card: 0 4px 10px rgb(0 0 0 / 0.5), 0 32px 64px -24px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(245 245 243 / 0.10);
+  --shadow-dock: 0 8px 20px rgb(0 0 0 / 0.6), 0 28px 52px -18px rgb(0 0 0 / 0.88), 0 0 0 1px rgb(245 245 243 / 0.14);
+
+  --guide-v: rgb(252 76 2 / 0.14);
+  --guide-h: rgb(245 245 243 / 0.08);
+  --glow: rgb(252 76 2 / 0.16);
+  color-scheme: dark;
+}
+
+/* View Transition Circular Theme Reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 108px);
+  transition: background-color 320ms var(--ease), color 320ms var(--ease);
+}
+::selection { background: rgb(252 76 2 / 0.18); color: var(--ink); }
+
+/* Scroll progress hairline */
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* Subtle Hallmark corner architectural guides */
+.guides {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.guide {
+  position: absolute;
+  top: 0;
+  width: min(460px, 48vw);
+  height: min(420px, 52vh);
+  background-image:
+    repeating-linear-gradient(90deg, var(--guide-v) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(0deg, var(--guide-h) 0 1px, transparent 1px 48px);
+  transform-origin: top center;
+  animation: guideDrop 1200ms var(--ease-out) both;
+}
+.guide--l {
+  left: 0;
+  mask-image: radial-gradient(115% 100% at 0 0, #000 0, transparent 70%);
+  -webkit-mask-image: radial-gradient(115% 100% at 0 0, #000 0, transparent 70%);
+}
+.guide--r {
+  right: 0;
+  mask-image: radial-gradient(115% 100% at 100% 0, #000 0, transparent 70%);
+  -webkit-mask-image: radial-gradient(115% 100% at 100% 0, #000 0, transparent 70%);
+  animation-delay: 120ms;
+}
+@keyframes guideDrop {
+  from { opacity: 0; transform: scaleY(0.15); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+/* Ambient orange hero backlight */
+.ambient-glow {
+  position: fixed;
+  top: -120px;
+  left: 50%;
+  width: min(920px, 120vw);
+  height: 440px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, var(--glow), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Fixed Editorial Topbar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) clamp(16px, 4vw, 36px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+}
+.topbar.is-stuck {
+  background: var(--paper);
+  border-bottom-color: var(--line);
+  box-shadow: 0 1px 0 var(--line);
+}
+.topbar-inner {
+  width: 100%;
+  max-width: var(--max-w);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  background: none;
+  border: 0;
+  padding: 6px 8px 6px 0;
+  min-height: 40px;
+  cursor: pointer;
+  color: var(--ink);
+  font: 500 1.55rem/1 var(--font-brand);
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  transition: opacity 180ms var(--ease);
+}
+.brand:hover { opacity: 0.82; }
+.brand-slash {
+  color: var(--accent);
+  font-weight: 500;
+  display: inline-block;
+  transform-origin: center bottom;
+  transition: transform 420ms var(--ease-spring);
+}
+.brand:hover .brand-slash { transform: rotate(-12deg) scale(1.08); }
+.brand-meta {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line-2);
+  font: 400 0.78rem/1 var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+@media (min-width: 680px) { .brand-meta { display: inline-flex; } }
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 rgb(31 157 85 / 0.45);
+  animation: livePulse 2.4s ease-out infinite;
+}
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgb(31 157 85 / 0.45); }
+  70% { box-shadow: 0 0 0 7px rgb(31 157 85 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(31 157 85 / 0); }
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Main container */
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + clamp(12px, 2vw, 22px)) clamp(16px, 4vw, 36px) 0;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Typography helpers */
+h1, h2, h3, h4, p { margin: 0; }
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  font-variation-settings: "opsz" 72;
+  text-wrap: balance;
+}
+h1.display { font-size: clamp(2.35rem, 1.5rem + 3.2vw, 4.1rem); }
+h2.display { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); letter-spacing: -0.025em; }
+.serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.mute { color: var(--muted); font-size: 0.84rem; }
+.due-text { color: var(--bad-ink); }
+.ok-text { color: var(--ok-ink); }
+.accent-text { color: var(--accent-ink); }
+
+/* Controls & Hallmark pill system */
+button, input, select { font: inherit; color: inherit; }
+button, a.pill, a.wa {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 0.88rem/1 var(--font-body);
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 1px 2px rgb(15 15 14 / 0.04);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 220ms var(--ease-spring), background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.btn:hover:not(:disabled) {
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--ink-2), 0 4px 12px -6px rgb(15 15 14 / 0.16);
+}
+.btn:active:not(:disabled) { transform: scale(0.96); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 1px 2px rgb(15 15 14 / 0.18), 0 8px 20px -12px rgb(15 15 14 / 0.45);
+}
+.btn--ink:hover:not(:disabled) {
+  background: var(--ink-2);
+  color: var(--paper);
+  box-shadow: 0 2px 6px rgb(15 15 14 / 0.22), 0 12px 26px -14px rgb(15 15 14 / 0.52);
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgb(252 76 2 / 0.3), 0 10px 24px -10px rgb(252 76 2 / 0.55);
+}
+.btn--accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgb(252 76 2 / 0.35), 0 14px 28px -10px rgb(252 76 2 / 0.65);
+}
+
+.btn--ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+  padding: 0 10px;
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--paper-2);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.btn--wa {
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+  box-shadow: inset 0 0 0 1px rgb(31 157 85 / 0.26);
+}
+.btn--wa:hover:not(:disabled) {
+  background: #1F9D55;
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px -12px rgb(31 157 85 / 0.55);
+}
+
+.btn--danger {
+  background: var(--bad-soft);
+  color: var(--bad-ink);
+  box-shadow: inset 0 0 0 1px rgb(229 72 77 / 0.24);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--bad-soft);
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+.btn--danger.confirm {
+  background: #E5484D;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -10px rgb(229 72 77 / 0.55);
+  animation: confirmShake 360ms var(--ease);
+}
+.btn--danger.confirm:hover:not(:disabled) {
+  background: #CF363B;
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px -10px rgb(229 72 77 / 0.65);
+}
+@keyframes confirmShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-4px); }
+  48% { transform: translateX(4px); }
+  74% { transform: translateX(-2px); }
+}
+
+.btn--icon {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+  flex: none;
+}
+.btn--sm {
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 0.82rem;
+}
+.btn--block { width: 100%; }
+
+/* Topbar replay spin icon */
+.btn-replay svg {
+  transition: transform 520ms var(--ease-spring);
+}
+.btn-replay:hover svg { transform: rotate(-200deg); }
+
+/* Theme icon spring morph */
+.theme-glyph {
+  display: inline-grid;
+  place-items: center;
+  transition: transform 420ms var(--ease-spring);
+}
+.btn-theme:hover .theme-glyph { transform: rotate(22deg) scale(1.1); }
+
+/* Copy icon morph */
+.copy-btn .ico-check { display: none; color: var(--accent); }
+.copy-btn.is-copied .ico-copy { display: none; }
+.copy-btn.is-copied .ico-check {
+  display: inline-block;
+  animation: popSpring 380ms var(--ease-spring) both;
+}
+@keyframes popSpring {
+  0% { transform: scale(0.4) rotate(-18deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Inputs */
+input, select {
+  font-size: 15px;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-in);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), background-color 180ms var(--ease);
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input::placeholder { color: var(--muted); }
+input[type="file"] {
+  height: auto;
+  padding: 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  min-width: 0;
+}
+
+/* Cards & Surfaces */
+.card {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: 18px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card--dark {
+  background: var(--dark-paper);
+  color: var(--on-dark);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--on-dark-line);
+  overflow: hidden;
+}
+.card--dark::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  right: -12%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(closest-side, rgb(252 76 2 / 0.22), rgb(252 76 2 / 0.05) 55%, transparent);
+  pointer-events: none;
+}
+.card--dark > * { position: relative; z-index: 1; }
+.card--dark .mute { color: var(--on-dark-muted); }
+
+/* Badges & Status Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  font: 500 0.73rem/1 var(--font-body);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.chip--mono { font-family: var(--font-mono); font-size: 0.7rem; }
+.chip--ok { background: var(--ok-soft); color: var(--ok-ink); }
+.chip--bad { background: var(--bad-soft); color: var(--bad-ink); }
+.chip--accent { background: var(--accent-soft); color: var(--accent-ink); }
+.chip-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.actions { display: flex; gap: 8px; }
+.actions > * { flex: 1; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-grid > .full { grid-column: 1 / -1; }
+@media (max-width: 460px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   HERO HEADER + HALLMARK SLASH-EDIT FLOURISH
+   ========================================================= */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 6px 0 8px;
+}
+@media (min-width: 780px) {
+  .hero--split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: end;
+    gap: 28px;
+  }
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.76rem/1 var(--font-mono);
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.hero-kicker b { color: var(--accent); font-weight: 600; }
+.hero-sub {
+  margin-top: 10px;
+  font-size: 0.96rem;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* Hallmark live edit strike-through */
+.strike-word {
+  position: relative;
+  display: inline-block;
+  color: var(--muted);
+  font-style: italic;
+}
+.strike-word::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 52%;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: rotate(-3deg) scaleX(0);
+  animation: strikeDraw 620ms var(--ease-out) 380ms forwards;
+}
+@keyframes strikeDraw {
+  to { transform: rotate(-3deg) scaleX(1); }
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(max-content, 1.3fr);
+  gap: 8px;
+}
+.metric {
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: transform 260ms var(--ease-spring), box-shadow 220ms var(--ease);
+}
+.metric:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+.metric-val {
+  font: 400 clamp(1.18rem, 1.85vw, 1.65rem)/1.05 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.metric-val.is-due { color: var(--bad-ink); }
+.metric-val.is-ok { color: var(--ok-ink); }
+.metric-lbl {
+  font: 400 0.72rem/1.2 var(--font-mono);
+  color: var(--muted);
+}
+
+/* =========================================================
+   HALLMARK CLI-STYLE QUICK ADD BAR
+   ========================================================= */
+.cli-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border-radius: var(--r-pill);
+  padding: 6px 6px 6px 18px;
+  box-shadow: var(--shadow-2);
+  transition: box-shadow 220ms var(--ease), transform 220ms var(--ease-spring);
+}
+.cli-add:focus-within {
+  box-shadow: 0 0 0 2px var(--accent), 0 18px 40px -20px rgb(252 76 2 / 0.28);
+}
+.cli-caret {
+  color: var(--accent);
+  font: 600 1.05rem/1 var(--font-mono);
+  flex: none;
+}
+.cli-add input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  height: 40px;
+  padding: 0 6px;
+  font-size: 0.96rem;
+}
+.cli-add input:focus { box-shadow: none; }
+.cli-add .cli-phone {
+  display: none;
+  max-width: 170px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding-left: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+@media (min-width: 680px) {
+  .cli-add .cli-phone { display: block; }
+}
+.cli-add button { flex: none; min-height: 40px; padding: 0 18px; }
+
+/* =========================================================
+   TOOLBAR: FILTERS + SEGMENTED SWITCHERS
+   ========================================================= */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.seg {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  background: var(--paper-2);
+  padding: 3px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.seg--full { display: grid; width: 100%; }
+.seg-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: transform 320ms var(--ease-out), width 320ms var(--ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+.seg button {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: 0;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  font: 500 0.82rem/1 var(--font-body);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 200ms var(--ease);
+}
+.seg button.active { color: var(--ink); }
+.seg button:hover:not(.active) { color: var(--ink-2); }
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 170px;
+  max-width: 260px;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-wrap input {
+  height: 38px;
+  padding: 0 12px 0 34px;
+  border-radius: var(--r-pill);
+  font-size: 0.85rem;
+  border-color: var(--line);
+}
+
+/* =========================================================
+   STUDENTS GRID — TACTILE 3D TILT + 20-SLOT MATRIX
+   ========================================================= */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+.tile {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: 18px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: box-shadow 260ms var(--ease), transform 320ms var(--ease-out);
+  will-change: transform;
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgb(252 76 2 / 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+  pointer-events: none;
+}
+.tile:hover {
+  box-shadow: 0 0 0 2px var(--ink), 0 24px 48px -24px rgb(15 15 14 / 0.24);
+}
+html[data-theme="dark"] .tile:hover {
+  box-shadow: 0 0 0 1.5px rgb(245 245 243 / 0.55), 0 24px 48px -24px rgb(0 0 0 / 0.72);
+}
+.tile:hover::after { opacity: 1; }
+.tile.is-due {
+  box-shadow: var(--shadow-1), inset 0 3px 0 0 var(--bad);
+}
+.tile.is-complete {
+  box-shadow: var(--shadow-1), inset 0 3px 0 0 var(--ok);
+}
+
+.tile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tile-name {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  font: 500 1.32rem/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 180ms var(--ease);
+}
+.tile-name:hover { color: var(--accent); }
+.tile-arrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--muted);
+  transition: transform 260ms var(--ease-spring), color 180ms var(--ease);
+}
+.tile:hover .tile-arrow { transform: translate(3px, -1px); color: var(--accent); }
+
+.tile-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.big-num {
+  font: 400 2.55rem/0.95 var(--font-display);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.big-num small {
+  font: 400 0.9rem/1 var(--font-mono);
+  color: var(--muted);
+  margin-left: 3px;
+}
+.tile-pct {
+  font: 500 0.78rem/1 var(--font-mono);
+  color: var(--muted);
+}
+
+/* 20-Slot Live Attendance Matrix */
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+.slot {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 280ms var(--ease-spring), background-color 240ms var(--ease);
+}
+.slot.is-filled {
+  background: var(--ink);
+  box-shadow: none;
+}
+.slot.is-filled.is-complete { background: var(--ok); }
+.slot.is-next {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-ring);
+}
+.slot.is-pop {
+  background: var(--accent);
+  animation: slotPop 520ms var(--ease-spring) both;
+}
+@keyframes slotPop {
+  0% { transform: scale(0.35); background: var(--accent); }
+  55% { transform: scale(1.38); background: var(--accent); }
+  100% { transform: scale(1); }
+}
+
+.tile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  flex: 1;
+}
+.tile-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+}
+
+/* =========================================================
+   3D PERSPECTIVE STUDENT DECK (SIGNATURE HALLMARK CAROUSEL)
+   ========================================================= */
+.deck-stage {
+  position: relative;
+  background: var(--dark-bg);
+  color: var(--on-dark);
+  border-radius: var(--r);
+  padding: clamp(28px, 5vw, 52px) 16px clamp(26px, 4vw, 38px);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--on-dark-line);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+.deck-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(560px, 110%);
+  height: 360px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(252 76 2 / 0.22), transparent 70%);
+  pointer-events: none;
+}
+.deck-viewport {
+  position: relative;
+  height: 340px;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+.deck-viewport:active { cursor: grabbing; }
+.deck-track {
+  position: relative;
+  width: min(320px, 80vw);
+  height: 310px;
+  transform-style: preserve-3d;
+}
+.deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+  padding: 22px;
+  background: var(--dark-raise);
+  color: var(--on-dark);
+  box-shadow: 0 24px 54px -22px rgb(0 0 0 / 0.8), inset 0 0 0 1px var(--on-dark-line-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 620ms var(--ease-out), opacity 420ms var(--ease), box-shadow 360ms var(--ease);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.deck-card.is-center {
+  background: #FFFFFF;
+  color: #0F0F0E;
+  box-shadow: 0 36px 72px -24px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+.deck-card.is-center .deck-sub { color: #6B6B66; }
+.deck-card.is-center .slot { background: #F2F2F0; box-shadow: inset 0 0 0 1px #E4E4E0; }
+.deck-card.is-center .slot.is-filled { background: #0F0F0E; box-shadow: none; }
+.deck-card.is-center .slot.is-filled.is-complete { background: #1F9D55; }
+.deck-card:not(.is-center) .slot { background: rgb(255 255 255 / 0.08); box-shadow: none; }
+.deck-card:not(.is-center) .slot.is-filled { background: var(--accent); }
+.deck-card-title {
+  font: 500 1.65rem/1.08 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.deck-sub { font: 400 0.78rem/1.3 var(--font-mono); color: var(--on-dark-muted); }
+.deck-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+.deck-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--dark-raise);
+  color: var(--on-dark);
+  box-shadow: inset 0 0 0 1px var(--on-dark-line-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 240ms var(--ease-spring), background-color 180ms var(--ease), color 180ms var(--ease);
+}
+.deck-arrow:hover { background: var(--accent); color: #fff; box-shadow: none; }
+.deck-arrow:active { transform: scale(0.92); }
+.deck-label {
+  text-align: center;
+  min-width: 140px;
+}
+.deck-label strong {
+  display: block;
+  font: 400 1.15rem/1.2 var(--font-display);
+  color: var(--on-dark);
+}
+.deck-label span {
+  font: 400 0.75rem/1.3 var(--font-mono);
+  color: var(--on-dark-muted);
+}
+
+/* =========================================================
+   EMPTY STATE — FANNED MINI LEDGER ILLUSTRATION
+   ========================================================= */
+.empty-stage {
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: clamp(18px, 2.6vw, 28px) 22px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.empty-fan {
+  position: relative;
+  width: 196px;
+  height: 76px;
+  margin-bottom: 0;
+}
+.fan-sheet {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 74px;
+  height: 72px;
+  margin-left: -37px;
+  border-radius: var(--r-in);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-2);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform-origin: bottom center;
+  animation: fanDeal 880ms var(--ease-spring) both;
+}
+.fan-sheet i {
+  display: block;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--line-2);
+}
+.fan-sheet b {
+  display: block;
+  margin-top: auto;
+  height: 16px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.fan-sheet:nth-child(1) { --ang: -18deg; --tx: -42px; animation-delay: 80ms; }
+.fan-sheet:nth-child(2) { --ang: 0deg; --tx: 0px; background: var(--surface); z-index: 2; animation-delay: 160ms; }
+.fan-sheet:nth-child(2) b { background: var(--ink); }
+.fan-sheet:nth-child(3) { --ang: 18deg; --tx: 42px; animation-delay: 240ms; }
+.fan-sheet:nth-child(3) b { background: var(--ok); }
+@keyframes fanDeal {
+  from { opacity: 0; transform: translate(0, 60px) scale(0.7) rotate(0deg); }
+  to { opacity: 1; transform: translate(var(--tx), 0) scale(1) rotate(var(--ang)); }
+}
+
+/* =========================================================
+   DETAIL VIEW & 20-CLASS EDITORIAL LEDGER
+   ========================================================= */
+.detail-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.detail-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cycle-pager {
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cycle-title {
+  text-align: center;
+}
+.cycle-title h3 {
+  font: 500 1.25rem/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.cycle-title p {
+  font: 400 0.76rem/1.4 var(--font-mono);
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+.ledger-item + .ledger-item { border-top: 1px solid var(--line); }
+.ledger-row {
+  width: 100%;
+  min-height: 50px;
+  display: grid;
+  grid-template-columns: 28px 24px minmax(0, 1fr) 44px 76px;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 160ms var(--ease);
+}
+.ledger-row:hover:not(:disabled) { background: var(--paper-2); }
+.ledger-row:disabled { opacity: 0.42; cursor: default; }
+.ledger-item.is-selected .ledger-row { background: var(--paper-2); }
+.ledger-item.is-next .ledger-row {
+  background: var(--accent-soft);
+}
+.ledger-item.is-next .ledger-row:hover {
+  background: rgb(252 76 2 / 0.16);
+}
+.ledger-item.is-flash .ledger-row {
+  animation: rowFlash 760ms var(--ease-out);
+}
+@keyframes rowFlash {
+  0% { background: rgb(252 76 2 / 0.28); }
+  100% { background: transparent; }
+}
+.ledger-idx {
+  font: 500 0.76rem/1 var(--font-mono);
+  color: var(--muted);
+}
+.chk {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-2);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: transparent;
+  transition: transform 280ms var(--ease-spring), background-color 200ms var(--ease), border-color 200ms var(--ease);
+}
+.ledger-item.is-on .chk {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.ledger-item.is-next .chk {
+  border-style: dashed;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ledger-item.is-flash .chk {
+  animation: popSpring 460ms var(--ease-spring) both;
+}
+.ledger-date { font-weight: 500; font-size: 0.92rem; }
+.ledger-item.is-next .ledger-date { color: var(--accent-ink); font-weight: 600; }
+.ledger-day { font: 400 0.76rem/1 var(--font-mono); color: var(--muted); }
+.ledger-time { font: 400 0.78rem/1 var(--font-mono); color: var(--muted); text-align: right; white-space: nowrap; }
+
+/* Animated inline accordion drawer */
+.drawer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-out);
+}
+.drawer-wrap.is-open { grid-template-rows: 1fr; }
+.drawer-inner { overflow: hidden; }
+.drawer-form {
+  padding: 14px 16px 16px;
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================================
+   FEES VIEW — DARK INK REVENUE HERO & MODE BREAKDOWN
+   ========================================================= */
+.rev-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 680px) {
+  .rev-hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: end;
+  }
+}
+.rev-amount {
+  font: 400 clamp(2.6rem, 5vw, 4rem)/0.95 var(--font-display);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+}
+.rev-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.rev-stat {
+  background: var(--dark-raise);
+  border-radius: var(--r-in);
+  padding: 12px 14px;
+  box-shadow: inset 0 0 0 1px var(--on-dark-line);
+}
+.rev-stat strong {
+  display: block;
+  font: 500 1.25rem/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.rev-stat span {
+  font: 400 0.72rem/1.3 var(--font-mono);
+  color: var(--on-dark-muted);
+}
+
+.mode-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mode-bar-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 78px;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.bar-track {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ink);
+  transform-origin: left center;
+  animation: barGrow 720ms var(--ease-out) both;
+}
+.bar-fill--accent { background: var(--accent); }
+.bar-fill--ok { background: var(--ok); }
+@keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.fee-list {
+  display: flex;
+  flex-direction: column;
+}
+.fee-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fee-line:last-child { border-bottom: 0; padding-bottom: 0; }
+.fee-line:first-child { padding-top: 4px; }
+.fee-student {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+  font: 500 1.05rem/1.2 var(--font-display);
+  text-align: left;
+  transition: color 160ms var(--ease);
+}
+.fee-student:hover { color: var(--accent); }
+
+/* =========================================================
+   CALENDAR VIEW — HEATMAP CELLS & DIRECTIONAL SLIDE
+   ========================================================= */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+}
+.cal-dow {
+  font: 500 0.7rem/1 var(--font-mono);
+  color: var(--muted);
+  padding: 6px 0;
+}
+.cal-day {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--r-in);
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  cursor: pointer;
+  font: 500 0.88rem/1 var(--font-mono);
+  transition: transform 220ms var(--ease-spring), background-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.cal-day:hover:not(.empty) { background: var(--paper-2); transform: scale(1.06); }
+.cal-day.empty { cursor: default; pointer-events: none; }
+.cal-day.has-1 { background: var(--paper-2); }
+.cal-day.has-2 { background: rgb(252 76 2 / 0.12); color: var(--ink); }
+.cal-day.has-3 { background: rgb(252 76 2 / 0.24); color: var(--ink); }
+.cal-day.is-today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cal-day.is-selected {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 8px 18px -10px rgb(15 15 14 / 0.55);
+  transform: scale(1.05);
+}
+.cal-dots { display: flex; gap: 2px; height: 5px; align-items: center; }
+.cal-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cal-day.is-selected .cal-dot { background: var(--accent); }
+
+/* =========================================================
+   BACKUP TERMINAL VAULT
+   ========================================================= */
+.terminal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.8rem/1 var(--font-mono);
+  color: var(--on-dark-muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--on-dark-line);
+}
+.terminal-head b { color: var(--accent); }
+.terminal-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font: 400 0.84rem/1.4 var(--font-mono);
+}
+.terminal-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.terminal-line .ok { color: var(--ok-on-dark); }
+.terminal-line .k { color: var(--on-dark-2); }
+.dropzone {
+  border: 1.5px dashed var(--line-2);
+  border-radius: var(--r-in);
+  padding: 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper-2);
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+}
+.dropzone.is-drag {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* =========================================================
+   PERSISTENT FLOATING PILL BOTTOM DOCK
+   ========================================================= */
+.dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  pointer-events: none;
+  transition: transform 380ms var(--ease-spring), opacity 240ms var(--ease);
+}
+.dock-wrap.is-hidden {
+  transform: translateY(130%);
+  opacity: 0;
+}
+.dock {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(68px, 88px));
+  padding: 5px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-dock);
+  pointer-events: auto;
+}
+.dock-thumb {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  transition: transform 420ms var(--ease-spring), width 420ms var(--ease-spring);
+  pointer-events: none;
+  z-index: 0;
+}
+.dock button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  min-height: 48px;
+  padding: 4px 6px;
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font: 500 0.7rem/1 var(--font-body);
+  cursor: pointer;
+  transition: color 220ms var(--ease);
+}
+.dock button.active { color: var(--paper); }
+.dock button:hover:not(.active) { color: var(--ink); }
+.dock-badge {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font: 600 0.62rem/16px var(--font-mono);
+  text-align: center;
+  animation: popSpring 380ms var(--ease-spring) both;
+}
+
+/* =========================================================
+   FLOATING TOAST NOTIFICATION
+   ========================================================= */
+.toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 10px);
+  left: 50%;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 0.84rem/1.2 var(--font-body);
+  box-shadow: var(--shadow-card);
+  transform: translate(-50%, -18px) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+  transition: transform 360ms var(--ease-spring), opacity 220ms var(--ease);
+}
+.toast.is-show {
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+}
+.toast-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* =========================================================
+   SPLASH — HALLMARK CARD-DEAL OPENING SEQUENCE
+   ========================================================= */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  transition: opacity 460ms var(--ease-out), visibility 460ms var(--ease-out);
+}
+.splash.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-box {
+  width: min(300px, 84vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.splash-mark {
+  font: 500 2.6rem/1 var(--font-brand);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  animation: riseIn 620ms var(--ease-out) both;
+}
+.splash-mark span {
+  color: var(--accent);
+  display: inline-block;
+  animation: slashSpin 680ms var(--ease-spring) 80ms both;
+}
+@keyframes slashSpin {
+  from { opacity: 0; transform: translateY(-16px) rotate(-32deg) scale(0.6); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+.splash-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.splash-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  animation: sweep 880ms var(--ease-out) forwards;
+}
+@keyframes sweep { from { width: 8%; } to { width: 100%; } }
+
+/* =========================================================
+   ENTRANCE & DIRECTIONAL ANIMATIONS
+   ========================================================= */
+.rise {
+  animation: riseIn 560ms var(--ease-out) var(--d, 0ms) both;
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.deal {
+  animation: dealCard 620ms var(--ease-spring) var(--d, 0ms) both;
+}
+@keyframes dealCard {
+  from { opacity: 0; transform: translateY(24px) scale(0.96) rotate(var(--r0, 0deg)); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.slide-l { animation: slideL 360ms var(--ease-out) both; }
+.slide-r { animation: slideR 360ms var(--ease-out) both; }
+@keyframes slideL { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideR { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+
+/* Tactile ink spark burst on tick / payment */
+.spark {
+  position: fixed;
+  width: 8px;
+  height: 3px;
+  border-radius: 99px;
+  pointer-events: none;
+  z-index: 120;
+  animation: sparkFly 640ms var(--ease-out) forwards;
+}
+@keyframes sparkFly {
+  0% { opacity: 1; transform: translate(0, 0) rotate(var(--a)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--a)) scale(0.2); }
+}
+
+.no-anim .rise,
+.no-anim .deal {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .splash { display: none !important; }
+  .guides { display: none; }
+}
 </style>
 </head>
 <body>
+<div class="scroll-rail" id="scroll-rail" aria-hidden="true"></div>
+<div class="guides" aria-hidden="true"><div class="guide guide--l"></div><div class="guide guide--r"></div></div>
+<div class="ambient-glow" aria-hidden="true"></div>
+
+<!-- Opening Hallmark Card-Deal Splash -->
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-box">
-    <svg class="splash-logo" viewBox="0 0 64 64" fill="none">
-      <rect x="2" y="2" width="60" height="60" rx="17" fill="#64748b"/>
-      <rect x="15" y="14" width="26" height="35" rx="5" fill="#ffffff"/>
-      <path d="M21.5 23.5H34.5" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M21.5 30.5H31.5" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M21.5 37.5H27.5" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="44" cy="43" r="10.5" fill="#f1f5f9" stroke="#64748b" stroke-width="2.4"/>
-      <path d="M39.8 43.1L42.8 46.1L48.4 40.3" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div class="splash-title">Tuition Entry</div>
-    <p class="mute">Loading class cycles &amp; ledger...</p>
+    <div class="empty-fan" style="margin-bottom:0">
+      <div class="fan-sheet"><i></i><i style="width:72%"></i><i style="width:55%"></i><b></b></div>
+      <div class="fan-sheet"><i></i><i style="width:82%"></i><i style="width:60%"></i><b></b></div>
+      <div class="fan-sheet"><i></i><i style="width:68%"></i><i style="width:50%"></i><b></b></div>
+    </div>
+    <div class="splash-mark"><span>/</span>tuition</div>
+    <p class="mute mono" style="font-size:0.78rem">preparing class cycles &amp; ledger</p>
     <div class="splash-bar"><i></i></div>
   </div>
 </div>
 
+<!-- Persistent Editorial Top Bar -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div style="display:flex;align-items:center;min-width:0">
+      <button type="button" class="brand" id="brand-home" aria-label="Tuition Entry Home">
+        <span class="brand-slash">/</span>tuition
+      </button>
+      <span class="brand-meta"><span class="live-dot"></span><span id="today"></span></span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn--icon btn-replay" id="replay-splash" aria-label="Deal opening animation again" title="Deal opening animation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button type="button" class="btn btn--icon btn-theme" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="theme-glyph" id="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Floating Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="msg"></span></div>
+
+<!-- Dynamic View Container -->
 <main>
-  <header class="topbar">
-    <div><h1>Tuition Entry</h1><p class="mute" id="today"></p></div>
-    <div class="header-actions"><button type="button" class="icon" id="replay-splash" aria-label="Replay opening animation" title="Replay opening animation">✦</button>
-    <button type="button" class="icon" id="theme-toggle" aria-label="Toggle dark mode"><span id="theme-icon" aria-hidden="true">☾</span></button></div>
-  </header>
-  <p id="msg" role="status"></p>
   <div id="app"></div>
 </main>
 
+<!-- Persistent Floating Pill Dock -->
+<div class="dock-wrap" id="dock-wrap">
+  <nav class="dock" id="dock" aria-label="Primary navigation">
+    <div class="dock-thumb" id="dock-thumb" aria-hidden="true"></div>
+    <button type="button" data-tab="students" class="active" aria-current="page">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Students</span>
+    </button>
+    <button type="button" data-tab="fees" aria-current="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></svg>
+      <span>Fees</span>
+      <span class="dock-badge" id="fees-badge" hidden></span>
+    </button>
+    <button type="button" data-tab="calendar" aria-current="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+      <span>Calendar</span>
+    </button>
+    <button type="button" data-tab="backup" aria-current="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      <span>Backup</span>
+    </button>
+  </nav>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
 <script>
-(async () => {
-  const $ = s => document.querySelector(s), app = $('#app'), SIZE = 20;
+(() => {
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const app = $('#app');
+  const SIZE = 20;
+
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const pad = n => String(n).padStart(2, '0');
   const now = () => {
@@ -131,63 +1734,170 @@ li>button:disabled{opacity:.5}
   const time = t => {
     if (!t) return '—';
     const [h, m] = t.split(':');
-    return `${h % 12 || 12}:${m} ${h < 12 ? 'AM' : 'PM'}`;
+    return `${Number(h) % 12 || 12}:${m} ${Number(h) < 12 ? 'AM' : 'PM'}`;
   };
-  const money = n => '₹' + Number(n).toLocaleString('en-IN');
+  const money = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+  const monthName = d => new Date(d + 'T12:00').toLocaleDateString('en-IN', { month: 'long' });
+
   $('#today').textContent = new Date().toLocaleDateString('en-IN', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
   });
 
+  /* ---------- Icons ---------- */
+  const ICON_SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const ICON_MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const ICON_COPY = '<svg class="ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const ICON_CHECK = '<svg class="ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  const ICON_LEFT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+  const ICON_RIGHT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
+  /* ---------- Scroll progress + Sticky header ---------- */
+  const topbar = $('#topbar'), scrollRail = $('#scroll-rail');
+  const syncScroll = () => {
+    const y = window.scrollY;
+    topbar.classList.toggle('is-stuck', y > 8);
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollRail.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+  };
+  window.addEventListener('scroll', syncScroll, { passive: true });
+  syncScroll();
+
+  /* ---------- Toast feedback ---------- */
+  let toastTimer = null;
+  const toast = (text) => {
+    $('#msg').textContent = text;
+    const el = $('#toast');
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('is-show'), 3200);
+  };
+
+  /* ---------- Tactile ink-spark burst ---------- */
+  const burst = (originEl, colors = ['#FC4C02', '#1F9D55', '#0F0F0E']) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!originEl) return;
+    const r = originEl.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const pal = colors.map(c => dark && c === '#0F0F0E' ? '#F5F5F3' : c);
+    for (let i = 0; i < 12; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'spark';
+      const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
+      const dist = 34 + Math.random() * 44;
+      sp.style.left = `${cx}px`;
+      sp.style.top = `${cy}px`;
+      sp.style.background = pal[i % pal.length];
+      sp.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+      sp.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+      sp.style.setProperty('--a', `${(angle * 180) / Math.PI}deg`);
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 700);
+    }
+  };
+
+  /* ---------- Smooth rolling counter ---------- */
+  const animateCounters = (root = app) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    $$('[data-count]', root).forEach(el => {
+      const target = Number(el.dataset.count);
+      const isMoney = el.dataset.fmt === 'money';
+      const prev = Number(el.dataset.prev ?? 0);
+      if (!Number.isFinite(target) || target === prev) {
+        el.textContent = isMoney ? money(target) : String(target);
+        return;
+      }
+      const dur = 520;
+      const start = performance.now();
+      const step = (ts) => {
+        const p = Math.min(1, (ts - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const v = Math.round(prev + (target - prev) * eased);
+        el.textContent = isMoney ? money(v) : String(v);
+        if (p < 1) requestAnimationFrame(step);
+        else el.dataset.prev = String(target);
+      };
+      requestAnimationFrame(step);
+    });
+  };
+
+  /* ---------- Splash ---------- */
   let splashTimer = null;
-  const runSplash = (ms = 850) => {
+  const runSplash = (ms = 860) => {
     clearTimeout(splashTimer);
     const splash = $('#splash');
-    const bar = splash.querySelector('.splash-bar > i');
-    document.body.classList.remove('ready');
+    const bar = $('.splash-bar > i', splash);
+    const sheets = $$('.fan-sheet', splash);
     splash.classList.remove('done');
     if (bar) {
       bar.style.animation = 'none';
       void bar.offsetWidth;
       bar.style.animation = '';
     }
-    splashTimer = setTimeout(() => {
-      splash.classList.add('done');
-      document.body.classList.add('ready');
-    }, ms);
+    sheets.forEach(sh => {
+      sh.style.animation = 'none';
+      void sh.offsetWidth;
+      sh.style.animation = '';
+    });
+    splashTimer = setTimeout(() => splash.classList.add('done'), ms);
   };
-  $('#replay-splash').addEventListener('click', () => runSplash(750));
+  $('#replay-splash').addEventListener('click', () => runSplash(880));
 
+  /* ---------- Theme toggle with circular View Transition ---------- */
   const THEME_KEY = 'tuition-entry-theme-v3';
   const applyTheme = mode => {
     const isDark = mode === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#101114' : '#ffffff');
-    $('#theme-icon').textContent = isDark ? '☀' : '☾';
+    const metaTheme = $('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0F0F0E' : '#FAFAF9');
+    $('#theme-icon').innerHTML = isDark ? ICON_SUN : ICON_MOON;
     try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
   };
   const savedTheme = (() => {
     try { return localStorage.getItem(THEME_KEY); } catch { return null; }
   })();
   applyTheme(savedTheme || 'light');
-  $('#theme-toggle').addEventListener('click', () => {
-    const currentIsDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    applyTheme(currentIsDark ? 'light' : 'dark');
+
+  $('#theme-toggle').addEventListener('click', e => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      applyTheme(next);
+      return;
+    }
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(() => applyTheme(next));
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
+        { duration: 540, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
   });
 
-  let msgTimer;
-  new MutationObserver(() => {
-    clearTimeout(msgTimer);
-    if ($('#msg').textContent) msgTimer = setTimeout(() => { $('#msg').textContent = ''; }, 4000);
-  }).observe($('#msg'), { childList: true });
-
-  let students = [], open = null, cycle = 0, edit = null, confirmDay = false, editPay = false, sec = 'classes', loaded = false, busy = false;
+  /* ---------- App State & Persistence (100% compatible with v1) ---------- */
+  const KEY = 'tuition-entry-v1';
+  let students = [];
+  let loaded = false, busy = false;
   let tab = 'students';
+  let viewMode = 'grid'; // 'grid' | 'deck'
+  let studentFilter = 'all'; // 'all' | 'due' | 'today'
+  let searchQuery = '';
+  let deckIndex = 0;
+
+  let open = null, cycle = 0, edit = null, confirmDay = false, editPay = false, confirmDelStudent = false, confirmClearAll = false, sec = 'classes';
+  let lastTicked = null; // { id, idx } for slot/row flash animation
+  let cycleDir = ''; // 'l' | 'r' | ''
+  let calDir = '';
+
   const initDate = new Date();
   let calYear = initDate.getFullYear(), calMonth = initDate.getMonth();
   let selectedDay = now().d;
 
-  const KEY = 'tuition-entry-v1';
   const persist = list => localStorage.setItem(KEY, JSON.stringify(list));
   const load = () => {
     try {
@@ -201,12 +1911,16 @@ li>button:disabled{opacity:.5}
   };
   navigator.storage?.persist?.();
 
-  const classes = s => s.classes || [], pays = s => s.payments || [];
+  /* ---------- Domain Helpers ---------- */
+  const classes = s => s.classes || [];
+  const pays = s => s.payments || [];
   const current = s => Math.max(0, Math.ceil(classes(s).length / SIZE) - 1);
   const paid = (s, c) => pays(s).find(p => p.cycle === c);
   const dues = s => [...Array(Math.floor(classes(s).length / SIZE)).keys()].filter(c => !paid(s, c));
-
-  const monthName = d => new Date(d + 'T12:00').toLocaleDateString('en-IN', { month: 'long' });
+  const isTodayDone = s => {
+    const last = classes(s).at(-1);
+    return last && last.d === now().d;
+  };
   function months(s, c) {
     const r = classes(s).slice(c * SIZE, (c + 1) * SIZE);
     if (!r.length) return monthName(now().d);
@@ -218,44 +1932,460 @@ li>button:disabled{opacity:.5}
     if (n.length === 10) n = '91' + n;
     return `https://wa.me/${n}?text=${encodeURIComponent(`Tuition fees for the month of ${months(s, c)} is due by today. Thank You 🤗`)}`;
   }
-  const waButton = (s, c) => `<a class="wa" href="${esc(waLink(s, c))}" target="_blank" rel="noopener">Send fee reminder on WhatsApp</a>`;
 
+  /* ---------- Hallmark-styled jsPDF Export ---------- */
   async function pdf(s, c) {
-    if (!window.jspdf) { $('#msg').textContent = 'Connect to the internet and reopen the app to make a PDF.'; return; }
-    const doc = new window.jspdf.jsPDF(), p = paid(s, c), year = (classes(s)[c * SIZE]?.d || now().d).slice(0, 4);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text('Tuition Entry', 105, 18, { align: 'center' });
-    doc.setFontSize(12); doc.text(`Student: ${s.name}`, 20, 32); doc.text(`Month: ${months(s, c).replace('–', '-')} ${year}`, 20, 39);
-    const row = (a, y) => a.forEach((v, i) => doc.text(String(v), [20, 45, 100, 145][i], y));
-    row(['No.', 'Date', 'Day', 'Time'], 52); doc.line(20, 55, 190, 55); doc.setFont('helvetica', 'normal');
+    if (!window.jspdf) { toast('Connect to the internet and reopen to make a PDF.'); return; }
+    const doc = new window.jspdf.jsPDF();
+    const p = paid(s, c);
     const r = classes(s).slice(c * SIZE, (c + 1) * SIZE);
+    const year = (r[0]?.d || now().d).slice(0, 4);
+
+    // Header bar
+    doc.setFillColor(15, 15, 14);
+    doc.rect(0, 0, 210, 32, 'F');
+    doc.setTextColor(252, 76, 2);
+    doc.setFont('times', 'bold');
+    doc.setFontSize(22);
+    doc.text('/', 18, 20);
+    doc.setTextColor(250, 250, 249);
+    doc.text('tuition', 22, 20);
+    doc.setFont('courier', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(190, 190, 184);
+    doc.text(`CYCLE ${c + 1} ATTENDANCE LEDGER`, 192, 19, { align: 'right' });
+
+    // Student info
+    doc.setTextColor(15, 15, 14);
+    doc.setFont('times', 'bold');
+    doc.setFontSize(18);
+    doc.text(s.name, 18, 46);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(107, 107, 102);
+    doc.text(`Period: ${months(s, c).replace('–', '-')} ${year}   ·   Classes recorded: ${r.length}/${SIZE}`, 18, 53);
+
+    // Table header
+    const cols = [18, 38, 92, 140];
+    doc.setFillColor(242, 242, 240);
+    doc.rect(18, 62, 174, 9, 'F');
+    doc.setFont('courier', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(58, 58, 55);
+    ['NO.', 'DATE', 'DAY', 'TIME'].forEach((h, i) => doc.text(h, cols[i] + 2, 68));
+
+    // Rows
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
     for (let i = 0; i < SIZE; i++) {
+      const y = 78 + i * 8.6;
       const x = r[i];
-      row([i + 1, x ? dmy(x.d) : '', x ? day(x.d) : '', x ? (x.t ? time(x.t) : '-') : ''], 63 + i * 9);
-      doc.line(20, 66 + i * 9, 190, 66 + i * 9);
+      doc.setTextColor(107, 107, 102);
+      doc.text(pad(i + 1), cols[0] + 2, y);
+      doc.setTextColor(15, 15, 14);
+      doc.text(x ? dmy(x.d) : '', cols[1] + 2, y);
+      doc.text(x ? day(x.d) : '', cols[2] + 2, y);
+      doc.text(x ? (x.t ? time(x.t) : '—') : '', cols[3] + 2, y);
+      doc.setDrawColor(228, 228, 224);
+      doc.line(18, y + 2.6, 192, y + 2.6);
     }
+
+    // Fee footer strip
+    doc.setFillColor(p ? 236 : 253, p ? 248 : 239, p ? 241 : 239);
+    doc.rect(18, 256, 174, 18, 'F');
     doc.setFont('helvetica', 'bold');
-    doc.text(`Classes: ${r.length}/${SIZE}`, 20, 250);
-    doc.text(p ? `Fees: Rs. ${p.amount} paid by ${p.mode} on ${dmy(p.d)}` : 'Fees: not paid yet', 20, 258);
+    doc.setFontSize(11);
+    doc.setTextColor(p ? 19 : 180, p ? 112 : 35, p ? 59 : 42);
+    doc.text(
+      p ? `Fees Paid: Rs. ${p.amount} (${p.mode}) on ${dmy(p.d)}` : 'Fees Status: Payment Pending',
+      24,
+      267
+    );
+    doc.setFont('courier', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(107, 107, 102);
+    doc.text('Generated by /tuition', 192, 286, { align: 'right' });
+
     await share(new File([doc.output('blob')], `${s.name} ${months(s, c).replace('–', '-')} ${year}.pdf`, { type: 'application/pdf' }));
   }
 
   async function share(file) {
     if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') $('#msg').textContent = 'Could not share. Tap the button again.'; }
+      try { await navigator.share({ files: [file] }); }
+      catch (e) { if (e.name !== 'AbortError') toast('Could not share. Try again.'); }
       return;
     }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = file.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast(`Saved ${file.name}`);
   }
 
-  async function save(s) {
-    if (busy) return false; busy = true; $('#msg').textContent = '';
-    const { id } = s;
+  async function save(s, skipRender = false) {
+    if (busy) return false;
+    busy = true;
     try {
-      const next = students.some(x => x.id === id) ? students.map(x => x.id === id ? s : x) : [...students, s];
-      persist(next); students = next; return true;
-    } catch (e) {
-      $('#msg').textContent = 'Not saved. The phone storage may be full.'; return false;
-    } finally { busy = false; render(); }
+      const next = students.some(x => x.id === s.id) ? students.map(x => x.id === s.id ? s : x) : [...students, s];
+      persist(next);
+      students = next;
+      return true;
+    } catch {
+      toast('Not saved — device storage may be full.');
+      return false;
+    } finally {
+      busy = false;
+      if (!skipRender) render();
+    }
+  }
+
+  /* ---------- Sliding Pill Indicator Sync ---------- */
+  const prevSegPos = new Map();
+  function captureSegThumbs() {
+    $$('.seg[data-seg]', app).forEach(seg => {
+      const active = $('button.active', seg);
+      if (!active) return;
+      prevSegPos.set(seg.dataset.seg, { x: active.offsetLeft - 3, w: active.offsetWidth });
+    });
+  }
+  function syncThumb(container, thumbSelector = '.seg-thumb, .dock-thumb', btnSelector = 'button', segKey = null) {
+    if (!container) return;
+    const thumb = $(thumbSelector, container);
+    const active = $(`${btnSelector}.active`, container);
+    if (!thumb || !active) return;
+    const leftPad = parseFloat(getComputedStyle(thumb).left) || 0;
+    const nextX = Math.max(0, active.offsetLeft - leftPad);
+    const nextW = active.offsetWidth;
+    const prev = segKey ? prevSegPos.get(segKey) : null;
+    if (prev && (Math.abs(prev.x - nextX) > 1 || Math.abs(prev.w - nextW) > 1)) {
+      thumb.style.transition = 'none';
+      thumb.style.width = `${prev.w}px`;
+      thumb.style.transform = `translateX(${prev.x}px)`;
+      void thumb.offsetWidth;
+      thumb.style.transition = '';
+    }
+    thumb.style.width = `${nextW}px`;
+    thumb.style.transform = `translateX(${nextX}px)`;
+    if (segKey) prevSegPos.set(segKey, { x: nextX, w: nextW });
+  }
+
+  function syncDock() {
+    const dockWrap = $('#dock-wrap');
+    dockWrap.classList.toggle('is-hidden', Boolean(open && students.some(x => x.id === open)));
+    const dueCount = students.reduce((acc, s) => acc + dues(s).length, 0);
+    const badge = $('#fees-badge');
+    if (dueCount > 0) {
+      badge.hidden = false;
+      badge.textContent = String(dueCount);
+    } else {
+      badge.hidden = true;
+    }
+    $$('#dock button').forEach(b => {
+      const active = b.dataset.tab === tab;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+    syncThumb($('#dock'), '#dock-thumb', 'button');
+  }
+  window.addEventListener('resize', () => {
+    syncThumb($('#dock'), '#dock-thumb', 'button');
+    $$('.seg', app).forEach(seg => syncThumb(seg));
+  });
+
+  /* ---------- Helpers for Matrix ---------- */
+  function renderMatrix(s, c, count, isComplete) {
+    return `<div class="matrix" aria-label="${count} of ${SIZE} classes completed">${Array.from({ length: SIZE }, (_, i) => {
+      const idx = c * SIZE + i;
+      const filled = i < count;
+      const isNext = i === count;
+      const isPop = lastTicked && lastTicked.id === s.id && lastTicked.idx === idx;
+      const cls = ['slot', filled ? 'is-filled' : '', filled && isComplete ? 'is-complete' : '', isNext ? 'is-next' : '', isPop ? 'is-pop' : ''].filter(Boolean).join(' ');
+      return `<i class="${cls}"></i>`;
+    }).join('')}</div>`;
+  }
+
+  /* ---------- Views ---------- */
+  function filteredStudents() {
+    const q = searchQuery.trim().toLowerCase();
+    return students.filter(s => {
+      if (q && !s.name.toLowerCase().includes(q)) return false;
+      if (studentFilter === 'due') return dues(s).length > 0;
+      if (studentFilter === 'today') return isTodayDone(s);
+      return true;
+    });
+  }
+
+  function deckCarousel(list) {
+    if (!list.length) return '';
+    deckIndex = ((deckIndex % list.length) + list.length) % list.length;
+    const total = list.length;
+    const active = list[deckIndex];
+    return `
+      <section class="deck-stage deal" style="--d:60ms">
+        <div class="deck-viewport" id="deck-viewport" role="region" aria-label="3D Student Deck Carousel">
+          <div class="deck-track" id="deck-track">
+            ${list.map((s, i) => {
+              let off = i - deckIndex;
+              if (off > total / 2) off -= total;
+              if (off < -total / 2) off += total;
+              const abs = Math.abs(off);
+              const isCenter = off === 0;
+              const tx = off * 215;
+              const tz = -abs * 150;
+              const ry = Math.max(-38, Math.min(38, off * -22));
+              const op = abs > 2 ? 0 : 1 - abs * 0.28;
+              const scale = isCenter ? 1 : Math.max(0.76, 1 - abs * 0.08);
+              const c = current(s), n = classes(s).slice(c * SIZE).length, owed = dues(s)[0], last = classes(s).at(-1), done = isTodayDone(s);
+              const cyRows = classes(s).slice(c * SIZE, (c + 1) * SIZE);
+              const sm = d => new Date(d + 'T12:00').toLocaleDateString('en-IN', { month: 'short' }).toUpperCase();
+              const cySpan = cyRows.length ? (sm(cyRows[0].d) === sm(cyRows.at(-1).d) ? sm(cyRows[0].d) : `${sm(cyRows[0].d)}–${sm(cyRows.at(-1).d)}`) : sm(now().d);
+              return `
+                <article class="deck-card ${isCenter ? 'is-center' : ''}" data-deckidx="${i}" style="transform:translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale});opacity:${op};z-index:${10 - abs};pointer-events:${abs > 2 ? 'none' : 'auto'}">
+                  <div class="row" style="align-items:flex-start">
+                    <div style="min-width:0;flex:1">
+                      <div class="deck-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">CYCLE ${pad(c + 1)} · ${esc(cySpan)}</div>
+                      <h3 class="deck-card-title" style="margin-top:6px">${esc(s.name)}</h3>
+                    </div>
+                    ${owed !== undefined ? `<span class="chip chip--bad">Due</span>` : paid(s, c) ? `<span class="chip chip--ok">Paid</span>` : `<span class="chip chip--mono">${SIZE - n} left</span>`}
+                  </div>
+                  <div>
+                    <div class="row" style="align-items:baseline;margin-bottom:8px">
+                      <span class="big-num">${n}<small>/ ${SIZE}</small></span>
+                      <span class="deck-sub">${Math.round((n / SIZE) * 100)}%</span>
+                    </div>
+                    ${renderMatrix(s, c, n, n >= SIZE && !!paid(s, c))}
+                  </div>
+                  <div class="row" style="gap:8px">
+                    <button type="button" class="btn btn--sm ${isCenter ? 'btn--ink' : ''}" style="flex:1" data-open="${esc(s.id)}">Open ledger</button>
+                    <button type="button" class="btn btn--sm ${done ? '' : 'btn--accent'}" style="flex:1" data-tick="${esc(s.id)}">${done ? '✓ Another' : 'Mark today'}</button>
+                  </div>
+                  ${last ? `<div class="deck-sub">Last entry · ${dmy(last.d)} (${day(last.d)})</div>` : `<div class="deck-sub">No classes logged yet</div>`}
+                </article>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="deck-controls">
+          <button type="button" class="deck-arrow" data-deckmove="-1" aria-label="Previous student">${ICON_LEFT}</button>
+          <div class="deck-label">
+            <strong>${esc(active.name)}</strong>
+            <span>${deckIndex + 1} of ${total} · drag or use arrows</span>
+          </div>
+          <button type="button" class="deck-arrow" data-deckmove="1" aria-label="Next student">${ICON_RIGHT}</button>
+        </div>
+      </section>`;
+  }
+
+  function studentsView() {
+    const dueTotal = students.reduce((a, s) => a + dues(s).length, 0);
+    const todayTotal = students.reduce((a, s) => a + classes(s).filter(cl => cl.d === now().d).length, 0);
+    const monthKey = now().d.slice(0, 7);
+    const monthCollected = students.flatMap(s => pays(s)).filter(p => String(p.d).slice(0, 7) === monthKey).reduce((t, p) => t + Number(p.amount), 0);
+
+    const list = filteredStudents();
+
+    const hero = `
+      <section class="hero ${students.length ? 'hero--split' : ''} rise" style="--d:0ms">
+        <div>
+          <div class="hero-kicker"><b>/ledger</b> · 20-class tuition cycles</div>
+          <h1 class="display">${students.length
+            ? `Every class, <span class="strike-word">guessed</span> accounted for.`
+            : `Track every class with <span class="strike-word">paper</span> clarity.`}</h1>
+          <p class="hero-sub">${students.length
+            ? `Tap once to log today’s session, track fee cycles, and share crisp WhatsApp reminders or PDF sheets.`
+            : `Add your first student below to open a 20-class editorial ledger, or preview the workflow with sample records.`}</p>
+        </div>
+        ${students.length ? `
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-val" data-count="${todayTotal}">0</span>
+              <span class="metric-lbl">TODAY</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val ${dueTotal ? 'is-due' : 'is-ok'}" data-count="${dueTotal}">0</span>
+              <span class="metric-lbl">FEES DUE</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val" data-count="${monthCollected}" data-fmt="money">₹0</span>
+              <span class="metric-lbl">${esc(monthName(now().d).slice(0, 3).toUpperCase())}</span>
+            </div>
+          </div>` : ''}
+      </section>`;
+
+    const addBar = `
+      <form class="cli-add rise" id="add" style="--d:70ms">
+        <span class="cli-caret" aria-hidden="true">+</span>
+        <input id="newname" required maxlength="60" placeholder="Add a student name..." aria-label="New student name" autocomplete="off">
+        <input class="cli-phone" id="newphone" type="tel" maxlength="16" placeholder="WhatsApp no." aria-label="Parent WhatsApp number (optional)">
+        <button type="submit" class="btn btn--ink">Add student</button>
+      </form>`;
+
+    const toolbar = students.length ? `
+      <div class="toolbar rise" style="--d:120ms">
+        <div class="row-wrap">
+          <div class="seg" data-seg="filter" role="tablist" aria-label="Filter students">
+            <div class="seg-thumb"></div>
+            <button type="button" role="tab" class="${studentFilter === 'all' ? 'active' : ''}" data-filter="all">All (${students.length})</button>
+            <button type="button" role="tab" class="${studentFilter === 'due' ? 'active' : ''}" data-filter="due">Due (${students.filter(s => dues(s).length > 0).length})</button>
+            <button type="button" role="tab" class="${studentFilter === 'today' ? 'active' : ''}" data-filter="today">Today (${students.filter(isTodayDone).length})</button>
+          </div>
+          ${students.length > 1 ? `
+            <div class="search-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="search-input" type="search" value="${esc(searchQuery)}" placeholder="Find student..." aria-label="Search students">
+            </div>` : ''}
+        </div>
+        ${list.length > 1 ? `
+          <div class="seg" data-seg="viewmode" role="tablist" aria-label="Layout mode">
+            <div class="seg-thumb"></div>
+            <button type="button" role="tab" class="${viewMode === 'grid' ? 'active' : ''}" data-view="grid">Grid</button>
+            <button type="button" role="tab" class="${viewMode === 'deck' ? 'active' : ''}" data-view="deck">Deck 3D</button>
+          </div>` : ''}
+      </div>` : '';
+
+    if (!students.length) {
+      return `${hero}${addBar}
+        <section class="empty-stage rise" style="--d:150ms">
+          <div class="empty-fan" aria-hidden="true">
+            <div class="fan-sheet"><i></i><i style="width:72%"></i><i style="width:55%"></i><b></b></div>
+            <div class="fan-sheet"><i></i><i style="width:82%"></i><i style="width:60%"></i><b></b></div>
+            <div class="fan-sheet"><i></i><i style="width:68%"></i><i style="width:50%"></i><b></b></div>
+          </div>
+          <h2 class="serif" style="font-size:1.55rem">Your studio ledger is blank.</h2>
+          <p class="mute" style="max-width:40ch">Each student gets a crisp 20-class cycle card, instant WhatsApp reminders, calendar history, and printable PDF sheets.</p>
+          <button type="button" class="btn btn--accent" data-demo>Load 4 sample students</button>
+        </section>`;
+    }
+
+    if (!list.length) {
+      return `${hero}${addBar}${toolbar}
+        <section class="empty-stage rise" style="--d:80ms">
+          <h3 class="serif" style="font-size:1.3rem">No matching students</h3>
+          <p class="mute">Try clearing the filter or search query.</p>
+          <button type="button" class="btn btn--sm" data-resetfilter>Show all students</button>
+        </section>`;
+    }
+
+    const content = viewMode === 'deck' && list.length > 1
+      ? deckCarousel(list)
+      : `<div class="tiles">${list.map((s, idx) => {
+          const c = current(s), n = classes(s).slice(c * SIZE).length, last = classes(s).at(-1), done = isTodayDone(s);
+          const owed = dues(s)[0], isPaidCur = !!paid(s, c);
+          const rot = idx % 2 === 0 ? '-1.4deg' : '1.4deg';
+          return `
+            <article class="tile deal ${owed !== undefined ? 'is-due' : n >= SIZE && isPaidCur ? 'is-complete' : ''}" style="--d:${Math.min(idx * 48, 360)}ms;--r0:${rot}">
+              <div class="tile-head">
+                <button type="button" class="tile-name" data-open="${esc(s.id)}">${esc(s.name)}<span class="tile-arrow" aria-hidden="true">↗</span></button>
+                ${owed !== undefined
+                  ? `<span class="chip chip--bad"><span class="chip-dot"></span>Due</span>`
+                  : isPaidCur
+                    ? `<span class="chip chip--ok"><span class="chip-dot"></span>Paid</span>`
+                    : `<span class="chip chip--mono">C${c + 1}</span>`}
+              </div>
+              <div class="tile-count">
+                <div class="big-num">${n}<small>/ ${SIZE}</small></div>
+                <span class="tile-pct">${SIZE - n} left</span>
+              </div>
+              ${renderMatrix(s, c, n, isPaidCur)}
+              <div class="tile-meta">
+                <span>${esc(months(s, c))}</span>
+                <span>${last ? `Last class ${dmy(last.d)} · ${time(last.t)}` : 'No classes recorded yet'}</span>
+                ${owed !== undefined ? `<span class="due-text" style="font-weight:500">Fees due: ${esc(months(s, owed))}</span>` : ''}
+              </div>
+              <div class="tile-foot">
+                ${owed !== undefined ? `<a class="btn btn--wa btn--sm btn--block" href="${esc(waLink(s, owed))}" target="_blank" rel="noopener">WhatsApp fee reminder</a>` : ''}
+                <button type="button" class="btn btn--block ${done ? '' : 'btn--ink'}" data-tick="${esc(s.id)}">${done ? '✓ Logged today · Add another' : 'Mark class today'}</button>
+              </div>
+            </article>`;
+        }).join('')}</div>`;
+
+    return `${hero}${addBar}${toolbar}${content}`;
+  }
+
+  function feesView() {
+    const monthKey = now().d.slice(0, 7);
+    const due = students.flatMap(s => dues(s).map(c => ({ s, c })));
+    const done = students.flatMap(s => pays(s).map(p => ({ s, p }))).sort((a, b) => String(b.p.d).localeCompare(String(a.p.d)));
+    const monthTotal = done.filter(x => String(x.p.d).slice(0, 7) === monthKey).reduce((t, x) => t + Number(x.p.amount), 0);
+    const allTotal = done.reduce((t, x) => t + Number(x.p.amount), 0);
+
+    const modeTotals = ['UPI', 'Cash', 'Bank transfer'].map(mode => ({
+      mode,
+      sum: done.filter(x => x.p.mode === mode).reduce((t, x) => t + Number(x.p.amount), 0)
+    }));
+    const maxMode = Math.max(1, ...modeTotals.map(m => m.sum));
+
+    return `
+      <section class="card card--dark deal" style="--d:0ms">
+        <div class="rev-hero">
+          <div>
+            <span class="mono" style="font-size:0.74rem;color:var(--accent-on-dark)">/collected · ${esc(monthName(now().d).toUpperCase())}</span>
+            <p class="rev-amount" data-count="${monthTotal}" data-fmt="money">${money(monthTotal)}</p>
+            <p class="mute" style="margin-top:8px">All-time recorded: <span class="mono" style="color:var(--on-dark-2)">${money(allTotal)}</span></p>
+          </div>
+          <div class="rev-stats">
+            <div class="rev-stat">
+              <strong style="color:${due.length ? 'var(--bad-on-dark)' : 'var(--ok-on-dark)'}" data-count="${due.length}">${due.length}</strong>
+              <span>PENDING</span>
+            </div>
+            <div class="rev-stat">
+              <strong style="color:var(--ok-on-dark)" data-count="${done.length}">${done.length}</strong>
+              <span>RECEIPTS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      ${done.length ? `
+        <section class="card rise" style="--d:70ms">
+          <div class="row"><h3 class="serif" style="font-size:1.2rem">Payment modes</h3><span class="chip chip--mono">${done.length} total</span></div>
+          <div class="mode-bars">
+            ${modeTotals.map((m, i) => `
+              <div class="mode-bar-row">
+                <span class="mute">${esc(m.mode)}</span>
+                <div class="bar-track"><div class="bar-fill ${i === 0 ? 'bar-fill--accent' : i === 1 ? '' : 'bar-fill--ok'}" style="width:${(m.sum / maxMode) * 100}%"></div></div>
+                <strong class="mono" style="text-align:right;font-weight:500">${money(m.sum)}</strong>
+              </div>`).join('')}
+          </div>
+        </section>` : ''}
+
+      <section class="card rise" style="--d:120ms">
+        <div class="row">
+          <h3 class="serif" style="font-size:1.25rem">Pending cycles</h3>
+          <span class="chip ${due.length ? 'chip--bad' : 'chip--ok'}">${due.length} pending</span>
+        </div>
+        ${due.length
+          ? `<div class="fee-list">${due.map(({ s, c }) => `
+              <div class="fee-line">
+                <div>
+                  <button type="button" class="fee-student" data-open="${esc(s.id)}" data-cy="${c}">${esc(s.name)}</button>
+                  <p class="mute mono" style="font-size:0.75rem">${esc(months(s, c))} · Cycle ${c + 1}</p>
+                </div>
+                <div class="row-wrap">
+                  <button type="button" class="btn btn--sm" data-open="${esc(s.id)}" data-cy="${c}">Record</button>
+                  <a class="btn btn--wa btn--sm" href="${esc(waLink(s, c))}" target="_blank" rel="noopener">Remind</a>
+                </div>
+              </div>`).join('')}</div>`
+          : `<p class="mute">All completed 20-class cycles are settled. Nice work.</p>`}
+      </section>
+
+      <section class="card rise" style="--d:160ms">
+        <div class="row">
+          <h3 class="serif" style="font-size:1.25rem">Payment history</h3>
+          <span class="chip chip--mono">${done.length}</span>
+        </div>
+        ${done.length
+          ? `<div class="fee-list">${done.map(({ s, p }) => `
+              <div class="fee-line">
+                <div>
+                  <button type="button" class="fee-student" data-open="${esc(s.id)}" data-cy="${p.cycle}">${esc(s.name)}</button>
+                  <p class="mute mono" style="font-size:0.75rem">${esc(p.mode)} · ${dmy(p.d)} · Cycle ${p.cycle + 1}</p>
+                </div>
+                <strong class="mono" style="font-size:0.98rem">${money(p.amount)}</strong>
+              </div>`).join('')}</div>`
+          : `<p class="mute">No fee receipts logged yet.</p>`}
+      </section>`;
   }
 
   function entriesOnDate(dateStr) {
@@ -265,7 +2395,7 @@ li>button:disabled{opacity:.5}
         if (cl.d === dateStr) items.push({ student: s, cl, idx });
       });
     }
-    return items;
+    return items.sort((a, b) => String(a.cl.t || '').localeCompare(String(b.cl.t || '')));
   }
 
   function calendarView() {
@@ -274,138 +2404,471 @@ li>button:disabled{opacity:.5}
     const label = new Date(calYear, calMonth, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
     const todayStr = now().d;
     const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const monthPrefix = `${calYear}-${pad(calMonth + 1)}`;
+    const monthCount = students.reduce((acc, s) => acc + classes(s).filter(cl => cl.d.startsWith(monthPrefix)).length, 0);
 
     const cells = [];
     for (let i = 0; i < firstDow; i++) cells.push('<div class="cal-day empty"></div>');
     for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
-      const ds = `${calYear}-${pad(calMonth + 1)}-${pad(dayNum)}`;
+      const ds = `${monthPrefix}-${pad(dayNum)}`;
       const count = entriesOnDate(ds).length;
+      const heat = count >= 3 ? 'has-3' : count === 2 ? 'has-2' : count === 1 ? 'has-1' : '';
       const dots = Array.from({ length: Math.min(count, 4) }, () => '<span class="cal-dot"></span>').join('');
-      const cls = [
-        'cal-day',
-        ds === todayStr ? 'today' : '',
-        count ? 'has-class' : '',
-        ds === selectedDay ? 'selected' : ''
-      ].filter(Boolean).join(' ');
-      cells.push(`<button type="button" class="${cls}" data-calday="${ds}"><span>${dayNum}</span><span class="cal-dots">${dots}</span></button>`);
+      const cls = ['cal-day', heat, ds === todayStr ? 'is-today' : '', ds === selectedDay ? 'is-selected' : ''].filter(Boolean).join(' ');
+      cells.push(`<button type="button" class="${cls}" data-calday="${ds}" aria-label="${dmy(ds)}, ${count} classes"><span>${dayNum}</span><span class="cal-dots">${dots}</span></button>`);
     }
 
     const dayEntries = entriesOnDate(selectedDay);
+    const slideCls = calDir === 'l' ? 'slide-l' : calDir === 'r' ? 'slide-r' : '';
+
     return `
-      <section class="card">
-        <div class="row">
-          <button type="button" class="ghost icon" data-calnav="-1" aria-label="Previous month">‹</button>
-          <h2>${esc(label)}</h2>
-          <button type="button" class="ghost icon" data-calnav="1" aria-label="Next month">›</button>
+      <section class="hero rise" style="--d:0ms">
+        <div>
+          <div class="hero-kicker"><b>/calendar</b> · ${monthCount} session${monthCount === 1 ? '' : 's'} in ${esc(label.split(' ')[0])}</div>
+          <h1 class="display">${esc(label)}</h1>
         </div>
-        <div class="cal-grid">
+      </section>
+      <section class="card deal" style="--d:60ms">
+        <div class="row">
+          <button type="button" class="btn btn--icon" data-calnav="-1" aria-label="Previous month">${ICON_LEFT}</button>
+          <button type="button" class="btn btn--sm btn--ghost mono" data-caltoday>Jump to today</button>
+          <button type="button" class="btn btn--icon" data-calnav="1" aria-label="Next month">${ICON_RIGHT}</button>
+        </div>
+        <div class="cal-grid ${slideCls}">
           ${dows.map(d => `<div class="cal-dow">${d}</div>`).join('')}
           ${cells.join('')}
         </div>
       </section>
-      <section class="card">
+      <section class="card rise" style="--d:120ms">
         <div class="row">
-          <h3>${day(selectedDay)}, ${dmy(selectedDay)}</h3>
-          <span class="mute">${dayEntries.length} class${dayEntries.length === 1 ? '' : 'es'}</span>
+          <h3 class="serif" style="font-size:1.25rem">${day(selectedDay)}, ${dmy(selectedDay)}</h3>
+          <span class="chip ${dayEntries.length ? 'chip--accent' : 'chip--mono'}">${dayEntries.length} class${dayEntries.length === 1 ? '' : 'es'}</span>
         </div>
         ${dayEntries.length
-          ? dayEntries.map(({ student: s, cl }) => `
-            <div class="row">
-              <button type="button" class="name" data-open="${esc(s.id)}">${esc(s.name)}</button>
-              <span class="mute">${time(cl.t)}</span>
-            </div>`).join('')
-          : `<p class="mute">No classes recorded on this date.</p>`}
+          ? `<div class="fee-list">${dayEntries.map(({ student: s, cl }) => `
+              <div class="fee-line">
+                <button type="button" class="fee-student" data-open="${esc(s.id)}">${esc(s.name)} <span style="color:var(--muted);font-family:var(--font-body);font-size:0.9rem">↗</span></button>
+                <span class="chip chip--mono">${time(cl.t)}</span>
+              </div>`).join('')}</div>`
+          : `<p class="mute">No tuition sessions recorded on this date.</p>`}
       </section>`;
   }
 
-  function list() {
-    const nav = `<nav class="nav" aria-label="Views">${[['students', '☰', 'Students'], ['fees', '₹', 'Fees'], ['calendar', '▦', 'Calendar'], ['backup', '⇩', 'Backup']].map(([k, icon, text]) => `<button type="button" class="${tab === k ? 'active' : ''}" aria-current="${tab === k ? 'page' : 'false'}" data-tab="${k}"><span aria-hidden="true">${icon}</span>${text}</button>`).join('')}</nav>`;
-    const view = tab === 'calendar' ? calendarView() : tab === 'fees' ? feesView() : tab === 'backup' ? backupView() : studentsView();
-    return view + nav;
-  }
+  function backupView() {
+    const totalClasses = students.reduce((a, s) => a + classes(s).length, 0);
+    const totalPays = students.reduce((a, s) => a + pays(s).length, 0);
+    const bytes = new Blob([localStorage.getItem(KEY) || '[]']).size;
+    const kb = (bytes / 1024).toFixed(1);
 
-  const backupView = () => `<h2>Backup</h2><section class="card"><p class="mute">Your records are kept only on this phone. Save a backup to Files or WhatsApp every week.</p><button type="button" class="main" data-backup>Save backup</button><label>Restore from a backup file<input type="file" id="restore" accept=".json,application/json"></label></section>`;
-
-  function feesView() {
-    const month = now().d.slice(0, 7);
-    const due = students.flatMap(s => dues(s).map(c => ({ s, c })));
-    const done = students.flatMap(s => pays(s).map(p => ({ s, p }))).sort((a, b) => String(b.p.d).localeCompare(String(a.p.d)));
-    const total = done.filter(x => String(x.p.d).slice(0, 7) === month).reduce((t, x) => t + Number(x.p.amount), 0);
-    return `<div class="summary"><p class="mute">Collected in ${monthName(now().d)}</p><p class="amount">${money(total)}</p></div>
-      <section><h3 class="due">Pending (${due.length})</h3>${due.map(({ s, c }) => `<div class="line"><div><button type="button" class="name" data-open="${esc(s.id)}" data-cy="${c}">${esc(s.name)}</button><p class="mute">${months(s, c)}</p></div><a class="wa" href="${esc(waLink(s, c))}" target="_blank" rel="noopener">Remind</a></div>`).join('') || '<p class="mute">Nothing pending.</p>'}</section>
-      <section><h3>Paid</h3>${done.map(({ s, p }) => `<div class="line"><div><button type="button" class="name" data-open="${esc(s.id)}" data-cy="${p.cycle}">${esc(s.name)}</button><p class="mute">${esc(p.mode)} · ${dmy(p.d)}</p></div><strong>${money(p.amount)}</strong></div>`).join('') || '<p class="mute">No payments yet.</p>'}</section>`;
-  }
-
-  function studentsView() {
-    return `<form class="add" id="add"><input id="newname" required maxlength="60" placeholder="New student name" aria-label="New student name"><button class="main">Add</button></form>
-    ${students.length ? `<div class="tiles">${students.map(s => {
-      const c = current(s), n = classes(s).slice(c * SIZE).length, last = classes(s).at(-1), done = last && last.d === now().d;
-      const owed = dues(s)[0];
-      return `<div class="tile">
-      <button type="button" class="name" data-open="${esc(s.id)}">${esc(s.name)} ›</button>
-      <div class="big">${n}<small> / ${SIZE}</small></div>
-      <div class="bar"><i style="width:${n / SIZE * 100}%"></i></div>
-      <p class="mute">${months(s, c)} · ${SIZE - n} left${last ? '<br>Last ' + dmy(last.d) : ''}</p>
-      ${owed !== undefined ? `<p class="due mute">Fees due: ${months(s, owed)}</p><a class="wa" href="${esc(waLink(s, owed))}" target="_blank" rel="noopener">WhatsApp reminder</a>` : paid(s, c) ? '<p class="mute">Fees paid</p>' : ''}
-      <button type="button" class="${done ? '' : 'main'}" data-tick="${esc(s.id)}">${done ? '✓ Add another' : 'Mark today'}</button></div>`;
-    }).join('')}</div>` : '<p class="mute">No students yet. Add your first one above.</p>'}`;
+    return `
+      <section class="hero rise" style="--d:0ms">
+        <div>
+          <div class="hero-kicker"><b>/backup</b> · local-first vault</div>
+          <h1 class="display">Keep your records yours.</h1>
+          <p class="hero-sub">Everything lives privately on this device. Export a weekly JSON snapshot to Files, Drive, or WhatsApp.</p>
+        </div>
+      </section>
+      <section class="card card--dark deal" style="--d:60ms">
+        <div class="terminal-head"><b>$</b> tuition-vault --status</div>
+        <div class="terminal-lines">
+          <div class="terminal-line"><span class="k">students</span><span class="ok">${students.length} records</span></div>
+          <div class="terminal-line"><span class="k">classes_logged</span><span class="ok">${totalClasses} sessions</span></div>
+          <div class="terminal-line"><span class="k">fee_receipts</span><span class="ok">${totalPays} saved</span></div>
+          <div class="terminal-line"><span class="k">storage_footprint</span><span style="color:var(--accent-on-dark)">${kb} KB local</span></div>
+        </div>
+        <div class="row-wrap" style="margin-top:6px">
+          <button type="button" class="btn btn--accent" data-backup>Save JSON backup</button>
+          ${!students.length ? `<button type="button" class="btn" style="background:var(--dark-raise);color:var(--on-dark);box-shadow:inset 0 0 0 1px var(--on-dark-line-2)" data-demo>Load sample data</button>` : ''}
+        </div>
+      </section>
+      <section class="card rise" style="--d:120ms">
+        <h3 class="serif" style="font-size:1.25rem">Restore from backup</h3>
+        <div class="dropzone" id="dropzone">
+          <p class="mute">Drop a <code class="mono">.json</code> backup file here or tap to browse</p>
+          <input type="file" id="restore" accept=".json,application/json" aria-label="Restore from backup file">
+        </div>
+      </section>
+      ${students.length ? `
+        <section class="card rise" style="--d:160ms">
+          <div class="row">
+            <div>
+              <h3 class="serif" style="font-size:1.1rem">Reset workspace</h3>
+              <p class="mute">Download a backup first — this removes all local records.</p>
+            </div>
+            <button type="button" class="btn btn--sm btn--danger${confirmClearAll ? ' confirm' : ''}" data-clearall>${confirmClearAll ? 'Tap to confirm' : 'Clear all'}</button>
+          </div>
+        </section>` : ''}`;
   }
 
   const modeSelect = sel => `<select name="mode">${['Cash', 'UPI', 'Bank transfer', ...(sel && !['Cash', 'UPI', 'Bank transfer'].includes(sel) ? [sel] : [])].map(m => `<option${m === sel ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select>`;
 
-  function fees(s, p, count) {
-    if (p && !editPay) return `<div class="row"><h3>Fees</h3><span class="tag ok">Paid</span></div>
-      <div class="row"><div><p class="amount">${money(p.amount)}</p><p class="mute">${esc(p.mode)} · ${dmy(p.d)}</p></div><button type="button" data-editpay>Edit</button></div>`;
-    return `<h3>${p ? 'Edit payment' : 'Fees'}</h3>
-      <form class="form" id="${p ? 'payedit' : 'pay'}">
-        <label>Amount (₹)<input type="number" name="amount" inputmode="decimal" min="1" step="any" value="${p ? esc(p.amount) : ''}" required></label>
-        <label>Mode${modeSelect(p?.mode)}</label>
-        ${p ? '<div class="actions full"><button type="button" data-cancelpay>Cancel</button><button class="main">Save changes</button></div>' : '<button class="main full">Mark fees paid</button>'}
-      </form>
-      ${!p && count >= SIZE ? waButton(s, cycle) : ''}`;
+  function feesTabContent(s, p, count) {
+    if (p && !editPay) {
+      return `
+        <section class="card card--dark deal" style="--d:40ms">
+          <div class="row">
+            <span class="mono" style="font-size:0.75rem;color:var(--ok-on-dark)">● RECEIPT · CYCLE ${cycle + 1}</span>
+            <button type="button" class="btn btn--sm" style="background:var(--dark-raise);color:var(--on-dark);box-shadow:inset 0 0 0 1px var(--on-dark-line-2)" data-editpay>Edit</button>
+          </div>
+          <div>
+            <p class="rev-amount">${money(p.amount)}</p>
+            <p class="mute mono" style="margin-top:8px">${esc(p.mode)} · Paid on ${dmy(p.d)}</p>
+          </div>
+        </section>`;
+    }
+    return `
+      <section class="card deal" style="--d:40ms">
+        <div class="row">
+          <h3 class="serif" style="font-size:1.25rem">${p ? 'Edit payment' : 'Record fee payment'}</h3>
+          ${!p && count >= SIZE ? `<span class="chip chip--bad">Due now</span>` : `<span class="chip chip--mono">Cycle ${cycle + 1}</span>`}
+        </div>
+        <form class="form-grid" id="${p ? 'payedit' : 'pay'}">
+          <label class="field">Amount (₹)<input type="number" name="amount" inputmode="decimal" min="1" step="any" value="${p ? esc(p.amount) : ''}" placeholder="e.g. 2500" required></label>
+          <label class="field">Payment mode${modeSelect(p?.mode)}</label>
+          ${p
+            ? `<div class="actions full"><button type="button" class="btn" data-cancelpay>Cancel</button><button type="submit" class="btn btn--ink">Save changes</button></div>`
+            : `<button type="submit" class="btn btn--accent full">Mark fees paid</button>`}
+        </form>
+        ${!p && count >= SIZE ? `<a class="btn btn--wa btn--block" href="${esc(waLink(s, cycle))}" target="_blank" rel="noopener">Send fee reminder on WhatsApp</a>` : ''}
+      </section>`;
   }
 
-  function detail(s) {
-    const all = classes(s), max = Math.floor(all.length / SIZE); cycle = Math.min(cycle, max);
+  function detailView(s) {
+    const all = classes(s), max = Math.floor(all.length / SIZE);
+    cycle = Math.min(cycle, max);
     const start = cycle * SIZE, rows = all.slice(start, start + SIZE), p = paid(s, cycle);
-    const range = rows.length ? `${dmy(rows[0].d)} to ${dmy(rows.at(-1).d)}` : 'No classes yet';
-    const head = `<div class="row"><button type="button" class="ghost" data-back>‹ Back</button><button type="button" class="ghost" data-copy>Copy for parents</button></div>
-    <div><h2>${esc(s.name)}</h2></div>
-    <div class="tabs">${[['classes', 'Classes'], ['fees', 'Fees'], ['info', 'Details']].map(([k, text]) => `<button type="button" class="${sec === k ? 'active' : ''}" aria-pressed="${sec === k}" data-sec="${k}">${text}</button>`).join('')}</div>`;
-    const pager = `<div class="row"><button type="button" class="icon" data-c="${cycle - 1}" aria-label="Previous cycle" ${cycle ? '' : 'disabled'}>‹</button><div style="text-align:center"><h3>${months(s, cycle)} · ${rows.length}/${SIZE}</h3><p class="mute">${range}</p></div><button type="button" class="icon" data-c="${cycle + 1}" aria-label="Next cycle" ${cycle < max ? '' : 'disabled'}>›</button></div>`;
-    if (sec === 'fees') return `${head}${pager}<section class="card">${fees(s, p, rows.length)}</section>`;
-    if (sec === 'info') return `${head}<form class="form" id="info"><label class="full">Name<input name="name" value="${esc(s.name)}" required maxlength="60"></label><label class="full">Parent’s WhatsApp number<input name="phone" type="tel" value="${esc(s.phone || '')}" placeholder="10-digit number"></label><button class="main full">Save details</button></form>`;
+    const range = rows.length ? `${dmy(rows[0].d)} – ${dmy(rows.at(-1).d)}` : 'No classes logged in this cycle';
+    const owed = dues(s).includes(cycle);
+    const slideCls = cycleDir === 'l' ? 'slide-l' : cycleDir === 'r' ? 'slide-r' : '';
+
+    const head = `
+      <div class="detail-head rise" style="--d:0ms">
+        <div class="row">
+          <button type="button" class="btn btn--sm" data-back>${ICON_LEFT} Back</button>
+          <button type="button" class="btn btn--sm copy-btn" data-copy>${ICON_COPY}${ICON_CHECK}<span>Copy for parents</span></button>
+        </div>
+        <div class="detail-title-row">
+          <div>
+            <div class="hero-kicker"><b>/student</b> · ${all.length} total classes</div>
+            <h1 class="display" style="font-size:clamp(2rem,4vw,3rem)">${esc(s.name)}</h1>
+          </div>
+          ${owed ? `<span class="chip chip--bad"><span class="chip-dot"></span>Cycle ${cycle + 1} due</span>` : p ? `<span class="chip chip--ok"><span class="chip-dot"></span>Cycle ${cycle + 1} paid</span>` : `<span class="chip chip--mono">${SIZE - rows.length} left</span>`}
+        </div>
+        <div class="seg seg--full" data-seg="detail" role="tablist" aria-label="Student sections">
+          <div class="seg-thumb"></div>
+          <button type="button" role="tab" class="${sec === 'classes' ? 'active' : ''}" data-sec="classes">Classes</button>
+          <button type="button" role="tab" class="${sec === 'fees' ? 'active' : ''}" data-sec="fees">Fees</button>
+          <button type="button" role="tab" class="${sec === 'info' ? 'active' : ''}" data-sec="info">Details</button>
+        </div>
+      </div>`;
+
+    const pager = `
+      <section class="cycle-pager rise" style="--d:50ms">
+        <div class="row">
+          <button type="button" class="btn btn--icon" data-c="${cycle - 1}" aria-label="Previous cycle" ${cycle ? '' : 'disabled'}>${ICON_LEFT}</button>
+          <div class="cycle-title">
+            <h3>${esc(months(s, cycle))} · <span class="mono" style="font-size:0.95rem">${rows.length}/${SIZE}</span></h3>
+            <p>${esc(range)}</p>
+          </div>
+          <button type="button" class="btn btn--icon" data-c="${cycle + 1}" aria-label="Next cycle" ${cycle < max ? '' : 'disabled'}>${ICON_RIGHT}</button>
+        </div>
+        ${renderMatrix(s, cycle, rows.length, !!p)}
+      </section>`;
+
+    if (sec === 'fees') return `${head}${pager}${feesTabContent(s, p, rows.length)}`;
+
+    if (sec === 'info') {
+      const studentCollected = pays(s).reduce((t, x) => t + Number(x.amount), 0);
+      return `${head}
+        <section class="card deal" style="--d:50ms">
+          <h3 class="serif" style="font-size:1.25rem">Student details</h3>
+          <form class="form-grid" id="info">
+            <label class="field full">Full name<input name="name" value="${esc(s.name)}" required maxlength="60"></label>
+            <label class="field full">Parent’s WhatsApp number<input name="phone" type="tel" value="${esc(s.phone || '')}" placeholder="10-digit mobile number"></label>
+            <button type="submit" class="btn btn--ink full">Save details</button>
+          </form>
+        </section>
+        <div class="hero-metrics rise" style="--d:100ms">
+          <div class="metric"><span class="metric-val">${all.length}</span><span class="metric-lbl">CLASSES</span></div>
+          <div class="metric"><span class="metric-val">${pays(s).length}</span><span class="metric-lbl">CYCLES PAID</span></div>
+          <div class="metric"><span class="metric-val">${money(studentCollected)}</span><span class="metric-lbl">COLLECTED</span></div>
+        </div>
+        <section class="card rise" style="--d:140ms">
+          <div class="row">
+            <div>
+              <h3 class="serif" style="font-size:1.1rem">Remove student</h3>
+              <p class="mute">Deletes this student and all recorded history.</p>
+            </div>
+            <button type="button" class="btn btn--sm btn--danger${confirmDelStudent ? ' confirm' : ''}" data-delstudent>${confirmDelStudent ? 'Tap to delete' : 'Delete'}</button>
+          </div>
+        </section>`;
+    }
+
     return `${head}${pager}
-    <ol>${[...Array(SIZE).keys()].map(i => {
-      const r = rows[i], idx = start + i, next = idx === all.length;
-      return `<li class="${r ? 'on' : ''}${r && edit === idx ? ' sel' : ''}"><button type="button" ${r ? `data-edit="${idx}" aria-expanded="${edit === idx}"` : next ? `data-tick="${esc(s.id)}"` : 'disabled'}><span class="num">${i + 1}</span><span class="box" aria-hidden="true">${r ? '✓' : ''}</span><span>${r ? dmy(r.d) : next ? 'Mark class now' : ''}</span><span class="mute">${r ? day(r.d) : ''}</span><span class="tm">${r ? time(r.t) : ''}</span></button>
-      ${r && edit === idx ? `<form class="panel" id="fix"><div class="form"><label>Date<input type="date" id="ed" value="${esc(r.d)}" required></label><label>Time<input type="time" id="et" value="${esc(r.t || '')}"></label></div><div class="actions"><button type="button" class="danger${confirmDay ? ' confirm' : ''}" data-del="${idx}">${confirmDay ? 'Tap again to remove' : 'Remove'}</button><button type="submit" class="main">Save</button></div></form>` : ''}</li>`;
-    }).join('')}</ol>
-    <button type="button" data-pdf>Share PDF sheet</button>`;
+      <ol class="ledger ${slideCls}">
+        ${[...Array(SIZE).keys()].map(i => {
+          const r = rows[i], idx = start + i, isNext = idx === all.length;
+          const isSel = r && edit === idx;
+          const isFlash = lastTicked && lastTicked.id === s.id && lastTicked.idx === idx;
+          const itemCls = ['ledger-item', r ? 'is-on' : '', isSel ? 'is-selected' : '', isNext ? 'is-next' : '', isFlash ? 'is-flash' : ''].filter(Boolean).join(' ');
+          return `
+            <li class="${itemCls}">
+              <button type="button" class="ledger-row" ${r ? `data-edit="${idx}" aria-expanded="${isSel}"` : isNext ? `data-tick="${esc(s.id)}"` : 'disabled'}>
+                <span class="ledger-idx">${pad(i + 1)}</span>
+                <span class="chk" aria-hidden="true">${r ? '✓' : isNext ? '+' : ''}</span>
+                <span class="ledger-date">${r ? dmy(r.d) : isNext ? 'Mark class now' : ''}</span>
+                <span class="ledger-day">${r ? day(r.d) : ''}</span>
+                <span class="ledger-time">${r ? time(r.t) : ''}</span>
+              </button>
+              ${r ? `
+                <div class="drawer-wrap ${isSel ? 'is-open' : ''}">
+                  <div class="drawer-inner">
+                    ${isSel ? `
+                      <form class="drawer-form" id="fix">
+                        <div class="form-grid">
+                          <label class="field">Date<input type="date" id="ed" value="${esc(r.d)}" required></label>
+                          <label class="field">Time<input type="time" id="et" value="${esc(r.t || '')}"></label>
+                        </div>
+                        <div class="actions">
+                          <button type="button" class="btn btn--danger${confirmDay ? ' confirm' : ''}" data-del="${idx}">${confirmDay ? 'Tap again to remove' : 'Remove'}</button>
+                          <button type="submit" class="btn btn--ink">Save changes</button>
+                        </div>
+                      </form>` : ''}
+                  </div>
+                </div>` : ''}
+            </li>`;
+        }).join('')}
+      </ol>
+      <div class="row-wrap rise" style="--d:100ms">
+        <button type="button" class="btn btn--ink" style="flex:1" data-pdf>Share PDF sheet</button>
+        ${owed ? `<a class="btn btn--wa" style="flex:1" href="${esc(waLink(s, cycle))}" target="_blank" rel="noopener">WhatsApp reminder</a>` : ''}
+      </div>`;
   }
 
-  function render() {
+  /* ---------- Render Orchestrator ---------- */
+  function render(opts = {}) {
     if (!loaded) load();
+    captureSegThumbs();
     const s = students.find(x => x.id === open);
-    app.innerHTML = s ? detail(s) : list();
+    const activeEl = document.activeElement;
+    const isSearching = activeEl?.id === 'search-input';
+    const restoreSearch = isSearching ? activeEl.selectionStart : null;
+
+    app.classList.toggle('no-anim', Boolean(isSearching || opts.noAnim));
+    app.innerHTML = s
+      ? detailView(s)
+      : tab === 'calendar'
+        ? calendarView()
+        : tab === 'fees'
+          ? feesView()
+          : tab === 'backup'
+            ? backupView()
+            : studentsView();
+
+    syncDock();
+    requestAnimationFrame(() => {
+      $$('.seg', app).forEach(seg => syncThumb(seg, '.seg-thumb', 'button', seg.dataset.seg || null));
+      if (!isSearching && !opts.noAnim) animateCounters(app);
+    });
+    if (restoreSearch !== null) {
+      const si = $('#search-input');
+      if (si) { si.focus(); si.setSelectionRange(restoreSearch, restoreSearch); }
+    }
+    cycleDir = '';
+    calDir = '';
+    if (lastTicked) setTimeout(() => { lastTicked = null; }, 650);
   }
 
+  /* ---------- Interactive 3D Pointer Tilt on Student Cards ---------- */
+  app.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const tile = e.target.closest('.tile');
+    if (!tile) return;
+    const r = tile.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    tile.style.setProperty('--mx', `${px * 100}%`);
+    tile.style.setProperty('--my', `${py * 100}%`);
+    const rx = (0.5 - py) * 4.5;
+    const ry = (px - 0.5) * 4.5;
+    tile.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+  });
+  app.addEventListener('pointerout', e => {
+    const tile = e.target.closest('.tile');
+    if (tile && !tile.contains(e.relatedTarget)) {
+      tile.style.transform = '';
+    }
+  });
+
+  /* ---------- In-place 3D Deck Rotation (Smooth 60fps CSS transition) ---------- */
+  function moveDeck(nextIndex) {
+    const list = filteredStudents();
+    const total = list.length;
+    if (total < 2) return;
+    deckIndex = ((nextIndex % total) + total) % total;
+    const cards = $$('.deck-card', app);
+    if (cards.length !== total) { render({ noAnim: true }); return; }
+    cards.forEach((card, i) => {
+      let off = i - deckIndex;
+      if (off > total / 2) off -= total;
+      if (off < -total / 2) off += total;
+      const abs = Math.abs(off);
+      const isCenter = off === 0;
+      const tx = off * 215;
+      const tz = -abs * 150;
+      const ry = Math.max(-38, Math.min(38, off * -22));
+      const op = abs > 2 ? 0 : 1 - abs * 0.28;
+      const scale = isCenter ? 1 : Math.max(0.76, 1 - abs * 0.08);
+      card.classList.toggle('is-center', isCenter);
+      card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+      card.style.opacity = String(op);
+      card.style.zIndex = String(10 - abs);
+      card.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+      const openBtn = $('button[data-open]', card);
+      if (openBtn) openBtn.classList.toggle('btn--ink', isCenter);
+    });
+    const lblStrong = $('.deck-label strong', app);
+    const lblSpan = $('.deck-label span', app);
+    if (lblStrong) lblStrong.textContent = list[deckIndex].name;
+    if (lblSpan) lblSpan.textContent = `${deckIndex + 1} of ${total} · drag or use arrows`;
+  }
+
+  /* ---------- Interactive Drag Swipe on 3D Deck ---------- */
+  let deckDragX = null;
+  app.addEventListener('pointerdown', e => {
+    if (e.target.closest('#deck-viewport') && !e.target.closest('button')) {
+      deckDragX = e.clientX;
+    }
+  });
+  app.addEventListener('pointerup', e => {
+    if (deckDragX === null) return;
+    const dx = e.clientX - deckDragX;
+    deckDragX = null;
+    if (Math.abs(dx) > 42) {
+      moveDeck(deckIndex + (dx < 0 ? 1 : -1));
+    }
+  });
+  app.addEventListener('pointercancel', () => { deckDragX = null; });
+
+  /* ---------- Keyboard Shortcuts ---------- */
+  window.addEventListener('keydown', e => {
+    if (e.target.matches('input, select, textarea')) return;
+    if (e.key === 'Escape') {
+      if (edit !== null) { edit = null; confirmDay = false; render(); }
+      else if (open !== null) { open = null; confirmDelStudent = false; render(); }
+    }
+    if (!open && tab === 'students' && viewMode === 'deck') {
+      if (e.key === 'ArrowRight') moveDeck(deckIndex + 1);
+      if (e.key === 'ArrowLeft') moveDeck(deckIndex - 1);
+    }
+  });
+
+  /* ---------- Brand Home & Persistent Bottom Dock Events ---------- */
+  $('#brand-home').addEventListener('click', () => {
+    open = null; tab = 'students'; edit = null; editPay = false; confirmDay = false; confirmDelStudent = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    render();
+  });
+
+  $('#dock').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]');
+    if (!b) return;
+    tab = b.dataset.tab;
+    open = null;
+    confirmClearAll = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    render();
+  });
+
+  /* ---------- Sample Demo Data ---------- */
+  function loadSampleData() {
+    const dOff = (delta) => {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + delta);
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+    };
+    const mkClasses = (count, t, endOffset = 0) => Array.from({ length: count }, (_, i) => ({
+      d: dOff(-(count - 1 - i) * 2 - endOffset),
+      t
+    }));
+    const demo = [
+      { id: 'demo-1', name: 'Aarav Sharma', phone: '9876543210', classes: mkClasses(20, '16:30', 0), payments: [] },
+      { id: 'demo-2', name: 'Ananya Verma', phone: '9876501234', classes: mkClasses(14, '17:30', 1), payments: [] },
+      { id: 'demo-3', name: 'Rohan Kulkarni', phone: '9820012345', classes: mkClasses(20, '18:30', 0), payments: [{ cycle: 0, amount: 3000, mode: 'UPI', d: dOff(-1) }] },
+      { id: 'demo-4', name: 'Meera Nair', phone: '9811122233', classes: mkClasses(7, '15:30', 2), payments: [] }
+    ];
+    persist(demo);
+    students = demo;
+    tab = 'students';
+    toast('Loaded 4 sample students — tap any card or Deck 3D!');
+    render();
+  }
+
+  /* ---------- Main Delegated Clicks ---------- */
   app.addEventListener('click', async e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.tab) { tab = b.dataset.tab; render(); return; }
-    if (b.dataset.sec) { sec = b.dataset.sec; edit = null; editPay = false; confirmDay = false; render(); return; }
+    const deckCard = e.target.closest('.deck-card');
+    if (deckCard && !e.target.closest('button') && !e.target.closest('a')) {
+      const i = Number(deckCard.dataset.deckidx);
+      if (i !== deckIndex) { moveDeck(i); return; }
+    }
+
+    const b = e.target.closest('button');
+    if (!b) return;
+
+    if (b.hasAttribute('data-demo')) { loadSampleData(); burst(b); return; }
+    if (b.hasAttribute('data-resetfilter')) { studentFilter = 'all'; searchQuery = ''; render(); return; }
+    if (b.dataset.filter) { studentFilter = b.dataset.filter; deckIndex = 0; render(); return; }
+    if (b.dataset.view) { viewMode = b.dataset.view; render(); return; }
+    if (b.dataset.deckmove) { moveDeck(deckIndex + Number(b.dataset.deckmove)); return; }
+    if (b.dataset.sec) { sec = b.dataset.sec; edit = null; editPay = false; confirmDay = false; confirmDelStudent = false; render(); return; }
+
     if (b.dataset.calnav) {
-      const m = calMonth + Number(b.dataset.calnav);
+      const dir = Number(b.dataset.calnav);
+      calDir = dir > 0 ? 'l' : 'r';
+      const m = calMonth + dir;
       calYear += Math.floor(m / 12);
       calMonth = ((m % 12) + 12) % 12;
       render();
       return;
     }
+    if (b.hasAttribute('data-caltoday')) {
+      const td = new Date();
+      calYear = td.getFullYear();
+      calMonth = td.getMonth();
+      selectedDay = now().d;
+      render();
+      return;
+    }
     if (b.dataset.calday) { selectedDay = b.dataset.calday; render(); return; }
-    if (b.dataset.open) { open = b.dataset.open; cycle = b.dataset.cy !== undefined ? Number(b.dataset.cy) : current(students.find(x => x.id === open) || {}); sec = b.dataset.cy !== undefined ? 'fees' : 'classes'; scrollTo(0, 0); edit = null; editPay = false; confirmDay = false; render(); return; }
-    if (b.hasAttribute('data-back')) { open = null; edit = null; editPay = false; confirmDay = false; render(); return; }
-    if (b.dataset.c) { cycle = Number(b.dataset.c); edit = null; editPay = false; confirmDay = false; render(); return; }
-    if (b.hasAttribute('data-editpay')) { editPay = true; render(); app.querySelector('#payedit [name=amount]')?.focus(); return; }
+
+    if (b.dataset.open) {
+      open = b.dataset.open;
+      const st = students.find(x => x.id === open) || {};
+      cycle = b.dataset.cy !== undefined ? Number(b.dataset.cy) : current(st);
+      sec = b.dataset.cy !== undefined ? 'fees' : 'classes';
+      edit = null; editPay = false; confirmDay = false; confirmDelStudent = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      return;
+    }
+    if (b.hasAttribute('data-back')) {
+      open = null; edit = null; editPay = false; confirmDay = false; confirmDelStudent = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      return;
+    }
+    if (b.dataset.c !== undefined) {
+      const nextC = Number(b.dataset.c);
+      cycleDir = nextC > cycle ? 'l' : 'r';
+      cycle = nextC; edit = null; editPay = false; confirmDay = false;
+      render();
+      return;
+    }
+    if (b.hasAttribute('data-editpay')) {
+      editPay = true; render();
+      app.querySelector('#payedit [name=amount]')?.focus();
+      return;
+    }
     if (b.hasAttribute('data-cancelpay')) { editPay = false; render(); return; }
     if (b.dataset.edit !== undefined) {
       const idx = Number(b.dataset.edit);
@@ -421,14 +2884,34 @@ li>button:disabled{opacity:.5}
       const nextClasses = classes(s).filter((_, i) => i !== idx);
       edit = null; confirmDay = false;
       await save({ ...s, classes: nextClasses });
+      toast('Class removed.');
+      return;
+    }
+    if (b.hasAttribute('data-delstudent')) {
+      if (!confirmDelStudent) { confirmDelStudent = true; render(); return; }
+      const next = students.filter(x => x.id !== open);
+      persist(next); students = next; open = null; confirmDelStudent = false;
+      toast('Student removed.');
+      render();
+      return;
+    }
+    if (b.hasAttribute('data-clearall')) {
+      if (!confirmClearAll) { confirmClearAll = true; render(); return; }
+      persist([]); students = []; confirmClearAll = false;
+      toast('All local records cleared.');
+      render();
       return;
     }
     if (b.dataset.tick) {
       const s = students.find(x => x.id === b.dataset.tick); if (!s) return;
       const t = now();
+      const nextIdx = classes(s).length;
       const nextClasses = [...classes(s), { d: t.d, t: t.t }];
       cycle = Math.max(0, Math.ceil(nextClasses.length / SIZE) - 1);
+      lastTicked = { id: s.id, idx: nextIdx };
+      burst(b);
       await save({ ...s, classes: nextClasses });
+      toast(`Logged ${s.name} — ${(nextIdx % SIZE) + 1}/${SIZE}`);
       return;
     }
     if (b.hasAttribute('data-pdf')) {
@@ -444,9 +2927,12 @@ li>button:disabled{opacity:.5}
       ];
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
-        $('#msg').textContent = 'Copied class list for parents.';
+        b.classList.add('is-copied');
+        const sp = $('span', b); if (sp) sp.textContent = 'Copied!';
+        setTimeout(() => { b.classList.remove('is-copied'); if (sp) sp.textContent = 'Copy for parents'; }, 1800);
+        toast('Copied class list for parents.');
       } catch {
-        $('#msg').textContent = 'Could not copy automatically.';
+        toast('Could not copy automatically.');
       }
       return;
     }
@@ -456,12 +2942,26 @@ li>button:disabled{opacity:.5}
     }
   });
 
+  /* ---------- Search live input ---------- */
+  app.addEventListener('input', e => {
+    if (e.target.id === 'search-input') {
+      searchQuery = e.target.value;
+      deckIndex = 0;
+      render();
+    }
+  });
+
+  /* ---------- Forms ---------- */
   app.addEventListener('submit', async e => {
     e.preventDefault();
     if (e.target.id === 'add') {
-      const name = $('#newname').value.trim(); if (!name) return;
-      await save({ id: String(Date.now()), name, phone: '', classes: [], payments: [] });
-      $('#newname').value = '';
+      const name = $('#newname').value.trim();
+      const phone = ($('#newphone')?.value || '').trim();
+      if (!name) return;
+      const btn = $('button[type="submit"]', e.target);
+      burst(btn);
+      await save({ id: String(Date.now()), name, phone, classes: [], payments: [] });
+      toast(`Added ${name}.`);
       return;
     }
     const s = students.find(x => x.id === open); if (!s) return;
@@ -470,6 +2970,7 @@ li>button:disabled{opacity:.5}
       const nextClasses = classes(s).map((cl, i) => i === edit ? { ...cl, d, t } : cl);
       edit = null; confirmDay = false;
       await save({ ...s, classes: nextClasses });
+      toast('Class entry updated.');
       return;
     }
     if (e.target.id === 'pay') {
@@ -477,8 +2978,10 @@ li>button:disabled{opacity:.5}
       const amount = Number(fd.get('amount'));
       const mode = String(fd.get('mode') || 'Cash');
       if (!amount || amount <= 0) return;
+      burst($('button[type="submit"]', e.target), ['#1F9D55', '#FC4C02', '#0F0F0E']);
       const filtered = pays(s).filter(p => p.cycle !== cycle);
       await save({ ...s, payments: [...filtered, { cycle, amount, mode, d: now().d }] });
+      toast(`Marked ${money(amount)} paid via ${mode}.`);
       return;
     }
     if (e.target.id === 'payedit') {
@@ -487,9 +2990,8 @@ li>button:disabled{opacity:.5}
       const mode = String(fd.get('mode') || 'Cash');
       if (!amount || amount <= 0) return;
       editPay = false;
-      // keeps the original payment date
       const ok = await save({ ...s, payments: pays(s).map(p => p.cycle === cycle ? { ...p, amount, mode } : p) });
-      if (ok) $('#msg').textContent = 'Payment updated.';
+      if (ok) toast('Payment updated.');
       else { editPay = true; render(); }
       return;
     }
@@ -499,28 +3001,48 @@ li>button:disabled{opacity:.5}
       const phone = String(fd.get('phone') || '').trim();
       if (!name) return;
       await save({ ...s, name, phone });
+      toast('Student details saved.');
     }
   });
 
-  app.addEventListener('change', async e => {
-    if (e.target.id !== 'restore') return;
-    const file = e.target.files?.[0]; if (!file) return;
+  /* ---------- Backup Restore + Drag & Drop ---------- */
+  async function importBackupFile(file) {
+    if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
       const list = Array.isArray(parsed) ? parsed : parsed?.students;
       if (!Array.isArray(list)) throw new Error('Invalid format');
-      persist(list); students = list; open = null; edit = null; editPay = false;
-      $('#msg').textContent = 'Backup restored.';
+      persist(list); students = list; open = null; edit = null; editPay = false; confirmClearAll = false;
+      toast(`Restored ${list.length} student records.`);
       render();
     } catch {
-      $('#msg').textContent = 'Could not read that backup file.';
-    } finally {
-      e.target.value = '';
+      toast('Could not read that backup file.');
     }
+  }
+  app.addEventListener('change', async e => {
+    if (e.target.id !== 'restore') return;
+    await importBackupFile(e.target.files?.[0]);
+    e.target.value = '';
+  });
+  app.addEventListener('dragover', e => {
+    const dz = e.target.closest('#dropzone');
+    if (dz) { e.preventDefault(); dz.classList.add('is-drag'); }
+  });
+  app.addEventListener('dragleave', e => {
+    const dz = e.target.closest('#dropzone');
+    if (dz && !dz.contains(e.relatedTarget)) dz.classList.remove('is-drag');
+  });
+  app.addEventListener('drop', async e => {
+    const dz = e.target.closest('#dropzone');
+    if (!dz) return;
+    e.preventDefault();
+    dz.classList.remove('is-drag');
+    await importBackupFile(e.dataTransfer?.files?.[0]);
   });
 
   render();
-  runSplash(850);
+  runSplash(860);
 })();
 </script>
 </body>
+</html>
