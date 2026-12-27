@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="Editorial 20-class tuition cycle tracker, attendance ledger, WhatsApp fee reminders, and printable PDF sheets.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -76,9 +76,9 @@
   --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.3, 1.35, 0.5, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
 
   --nav-h: 68px;
   --max-w: 1080px;
@@ -135,6 +135,10 @@ html {
   background: var(--paper);
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
 }
 body {
   margin: 0;
@@ -144,8 +148,9 @@ body {
   font: 400 15px/1.55 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  touch-action: manipulation;
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 108px);
-  transition: background-color 320ms var(--ease), color 320ms var(--ease);
+  transition: background-color 360ms var(--ease), color 360ms var(--ease);
 }
 ::selection { background: rgb(252 76 2 / 0.18); color: var(--ink); }
 
@@ -242,28 +247,39 @@ body {
 }
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
+  align-items: center;
+  gap: 9px;
   background: none;
   border: 0;
   padding: 6px 8px 6px 0;
   min-height: 40px;
   cursor: pointer;
   color: var(--ink);
-  font: 500 1.55rem/1 var(--font-brand);
-  letter-spacing: -0.025em;
+  font: 500 1.48rem/1 var(--font-brand);
+  letter-spacing: -0.028em;
   text-decoration: none;
-  transition: opacity 180ms var(--ease);
+  transition: opacity 200ms var(--ease);
 }
-.brand:hover { opacity: 0.82; }
-.brand-slash {
+.brand:hover { opacity: 0.88; }
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex: none;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgb(15 15 14 / 0.14);
+  transition: transform 380ms var(--ease-spring);
+}
+.brand:hover .brand-mark { transform: rotate(-6deg); }
+.brand-word {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+.brand-word i {
+  font-style: normal;
   color: var(--accent);
-  font-weight: 500;
-  display: inline-block;
-  transform-origin: center bottom;
-  transition: transform 420ms var(--ease-spring);
 }
-.brand:hover .brand-slash { transform: rotate(-12deg) scale(1.08); }
 .brand-meta {
   display: none;
   align-items: center;
@@ -478,9 +494,9 @@ button, a.pill, a.wa {
   outline-offset: 2px;
 }
 
-/* Inputs */
-input, select {
-  font-size: 15px;
+/* Inputs (16px minimum prevents mobile browser auto-zoom on focus) */
+input, select, textarea {
+  font-size: 16px;
   width: 100%;
   min-width: 0;
   height: 44px;
@@ -491,7 +507,7 @@ input, select {
   color: var(--ink);
   transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), background-color 180ms var(--ease);
 }
-input:focus, select:focus {
+input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
@@ -500,7 +516,7 @@ input::placeholder { color: var(--muted); }
 input[type="file"] {
   height: auto;
   padding: 12px;
-  font-size: 0.85rem;
+  font-size: 16px;
   cursor: pointer;
 }
 label.field {
@@ -689,7 +705,7 @@ label.field {
   box-shadow: none;
   height: 40px;
   padding: 0 6px;
-  font-size: 0.96rem;
+  font-size: 16px;
 }
 .cli-add input:focus { box-shadow: none; }
 .cli-add .cli-phone {
@@ -699,7 +715,7 @@ label.field {
   border-radius: 0;
   padding-left: 14px;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 16px;
 }
 @media (min-width: 680px) {
   .cli-add .cli-phone { display: block; }
@@ -737,7 +753,8 @@ label.field {
   border-radius: var(--r-pill);
   background: var(--surface);
   box-shadow: var(--shadow-1);
-  transition: transform 320ms var(--ease-out), width 320ms var(--ease-out);
+  transition: transform 340ms var(--ease-out), width 340ms var(--ease-out);
+  will-change: transform, width;
   pointer-events: none;
   z-index: 0;
 }
@@ -776,92 +793,13 @@ label.field {
   height: 38px;
   padding: 0 12px 0 34px;
   border-radius: var(--r-pill);
-  font-size: 0.85rem;
+  font-size: 16px;
   border-color: var(--line);
 }
 
 /* =========================================================
-   STUDENTS GRID — TACTILE 3D TILT + 20-SLOT MATRIX
+   ATTENDANCE COUNTER & 20-SLOT MATRIX
    ========================================================= */
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 14px;
-}
-.tile {
-  position: relative;
-  background: var(--surface);
-  border-radius: var(--r);
-  padding: 18px;
-  box-shadow: var(--shadow-1);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  overflow: hidden;
-  transform-style: preserve-3d;
-  transition: box-shadow 260ms var(--ease), transform 320ms var(--ease-out);
-  will-change: transform;
-}
-.tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgb(252 76 2 / 0.08), transparent 65%);
-  opacity: 0;
-  transition: opacity 280ms var(--ease);
-  pointer-events: none;
-}
-.tile:hover {
-  box-shadow: 0 0 0 2px var(--ink), 0 24px 48px -24px rgb(15 15 14 / 0.24);
-}
-html[data-theme="dark"] .tile:hover {
-  box-shadow: 0 0 0 1.5px rgb(245 245 243 / 0.55), 0 24px 48px -24px rgb(0 0 0 / 0.72);
-}
-.tile:hover::after { opacity: 1; }
-.tile.is-due {
-  box-shadow: var(--shadow-1), inset 0 3px 0 0 var(--bad);
-}
-.tile.is-complete {
-  box-shadow: var(--shadow-1), inset 0 3px 0 0 var(--ok);
-}
-
-.tile-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-.tile-name {
-  background: none;
-  border: 0;
-  padding: 0;
-  text-align: left;
-  cursor: pointer;
-  color: var(--ink);
-  font: 500 1.32rem/1.15 var(--font-display);
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: color 180ms var(--ease);
-}
-.tile-name:hover { color: var(--accent); }
-.tile-arrow {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--muted);
-  transition: transform 260ms var(--ease-spring), color 180ms var(--ease);
-}
-.tile:hover .tile-arrow { transform: translate(3px, -1px); color: var(--accent); }
-
-.tile-count {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
 .big-num {
   font: 400 2.55rem/0.95 var(--font-display);
   letter-spacing: -0.035em;
@@ -871,10 +809,6 @@ html[data-theme="dark"] .tile:hover {
   font: 400 0.9rem/1 var(--font-mono);
   color: var(--muted);
   margin-left: 3px;
-}
-.tile-pct {
-  font: 500 0.78rem/1 var(--font-mono);
-  color: var(--muted);
 }
 
 /* 20-Slot Live Attendance Matrix */
@@ -888,7 +822,7 @@ html[data-theme="dark"] .tile:hover {
   border-radius: 3px;
   background: var(--paper-2);
   box-shadow: inset 0 0 0 1px var(--line);
-  transition: transform 280ms var(--ease-spring), background-color 240ms var(--ease);
+  transition: transform 280ms var(--ease-spring), background-color 260ms var(--ease);
 }
 .slot.is-filled {
   background: var(--ink);
@@ -901,27 +835,12 @@ html[data-theme="dark"] .tile:hover {
 }
 .slot.is-pop {
   background: var(--accent);
-  animation: slotPop 520ms var(--ease-spring) both;
+  animation: slotPop 480ms var(--ease-spring) both;
 }
 @keyframes slotPop {
-  0% { transform: scale(0.35); background: var(--accent); }
-  55% { transform: scale(1.38); background: var(--accent); }
-  100% { transform: scale(1); }
-}
-
-.tile-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 0.82rem;
-  color: var(--muted);
-  flex: 1;
-}
-.tile-foot {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-top: auto;
+  0% { transform: scale3d(0.4, 0.4, 1); background: var(--accent); }
+  58% { transform: scale3d(1.28, 1.28, 1); background: var(--accent); }
+  100% { transform: scale3d(1, 1, 1); }
 }
 
 /* =========================================================
@@ -936,7 +855,9 @@ html[data-theme="dark"] .tile:hover {
   box-shadow: var(--shadow-card), inset 0 0 0 1px var(--on-dark-line);
   overflow: hidden;
   user-select: none;
+  -webkit-user-select: none;
   touch-action: pan-y;
+  contain: layout style;
 }
 .deck-stage::before {
   content: "";
@@ -945,7 +866,7 @@ html[data-theme="dark"] .tile:hover {
   top: 44%;
   width: min(560px, 110%);
   height: 360px;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
   background: radial-gradient(closest-side, rgb(252 76 2 / 0.22), transparent 70%);
   pointer-events: none;
 }
@@ -957,8 +878,10 @@ html[data-theme="dark"] .tile:hover {
   align-items: center;
   justify-content: center;
   cursor: grab;
+  touch-action: pan-y;
 }
-.deck-viewport:active { cursor: grabbing; }
+.deck-viewport.is-single { cursor: default; }
+.deck-viewport:active:not(.is-single) { cursor: grabbing; }
 .deck-track {
   position: relative;
   width: min(320px, 80vw);
@@ -977,9 +900,13 @@ html[data-theme="dark"] .tile:hover {
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  transition: transform 620ms var(--ease-out), opacity 420ms var(--ease), box-shadow 360ms var(--ease);
+  transition: transform 560ms var(--ease-out), opacity 400ms var(--ease), background-color 300ms var(--ease), color 300ms var(--ease);
   will-change: transform, opacity;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.deck-card.is-dragging {
+  transition: background-color 240ms var(--ease), color 240ms var(--ease) !important;
 }
 .deck-card.is-center {
   background: #FFFFFF;
@@ -1017,10 +944,11 @@ html[data-theme="dark"] .tile:hover {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 240ms var(--ease-spring), background-color 180ms var(--ease), color 180ms var(--ease);
+  transition: transform 220ms var(--ease-out), background-color 180ms var(--ease), color 180ms var(--ease), opacity 180ms var(--ease);
 }
-.deck-arrow:hover { background: var(--accent); color: #fff; box-shadow: none; }
-.deck-arrow:active { transform: scale(0.92); }
+.deck-arrow:hover:not(:disabled) { background: var(--accent); color: #fff; box-shadow: none; }
+.deck-arrow:active:not(:disabled) { transform: scale3d(0.93, 0.93, 1); }
+.deck-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
 .deck-label {
   text-align: center;
   min-width: 140px;
@@ -1213,7 +1141,7 @@ html[data-theme="dark"] .tile:hover {
 .drawer-wrap {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 300ms var(--ease-out);
+  transition: grid-template-rows 340ms var(--ease-out);
 }
 .drawer-wrap.is-open { grid-template-rows: 1fr; }
 .drawer-inner { overflow: hidden; }
@@ -1454,7 +1382,8 @@ html[data-theme="dark"] .tile:hover {
   left: 5px;
   border-radius: var(--r-pill);
   background: var(--ink);
-  transition: transform 420ms var(--ease-spring), width 420ms var(--ease-spring);
+  transition: transform 360ms var(--ease-out), width 360ms var(--ease-out);
+  will-change: transform, width;
   pointer-events: none;
   z-index: 0;
 }
@@ -1510,14 +1439,14 @@ html[data-theme="dark"] .tile:hover {
   color: var(--paper);
   font: 500 0.84rem/1.2 var(--font-body);
   box-shadow: var(--shadow-card);
-  transform: translate(-50%, -18px) scale(0.94);
+  transform: translate3d(-50%, -18px, 0) scale3d(0.95, 0.95, 1);
   opacity: 0;
   pointer-events: none;
   max-width: calc(100vw - 32px);
-  transition: transform 360ms var(--ease-spring), opacity 220ms var(--ease);
+  transition: transform 340ms var(--ease-out), opacity 220ms var(--ease);
 }
 .toast.is-show {
-  transform: translate(-50%, 0) scale(1);
+  transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
   opacity: 1;
 }
 .toast-dot {
@@ -1553,22 +1482,29 @@ html[data-theme="dark"] .tile:hover {
   gap: 18px;
   text-align: center;
 }
+.splash-emblem {
+  width: 68px;
+  height: 68px;
+  display: block;
+  border-radius: 16px;
+  box-shadow: var(--shadow-2);
+  animation: emblemIn 640ms var(--ease-out) both;
+}
+@keyframes emblemIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale3d(0.9, 0.9, 1); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
 .splash-mark {
-  font: 500 2.6rem/1 var(--font-brand);
+  font: 500 2.45rem/1 var(--font-brand);
   letter-spacing: -0.03em;
   color: var(--ink);
   display: inline-flex;
   align-items: baseline;
-  animation: riseIn 620ms var(--ease-out) both;
+  animation: riseIn 560ms var(--ease-out) 60ms both;
 }
-.splash-mark span {
+.splash-mark i {
+  font-style: normal;
   color: var(--accent);
-  display: inline-block;
-  animation: slashSpin 680ms var(--ease-spring) 80ms both;
-}
-@keyframes slashSpin {
-  from { opacity: 0; transform: translateY(-16px) rotate(-32deg) scale(0.6); }
-  to { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
 }
 .splash-bar {
   width: 100%;
@@ -1579,33 +1515,37 @@ html[data-theme="dark"] .tile:hover {
 }
 .splash-bar > i {
   display: block;
+  width: 100%;
   height: 100%;
   background: var(--accent);
-  animation: sweep 880ms var(--ease-out) forwards;
+  transform-origin: left center;
+  transform: scaleX(0.06);
+  will-change: transform;
+  animation: sweep 820ms var(--ease-out) forwards;
 }
-@keyframes sweep { from { width: 8%; } to { width: 100%; } }
+@keyframes sweep { from { transform: scaleX(0.06); } to { transform: scaleX(1); } }
 
 /* =========================================================
-   ENTRANCE & DIRECTIONAL ANIMATIONS
+   ENTRANCE & DIRECTIONAL ANIMATIONS (GPU-COMPOSITED)
    ========================================================= */
 .rise {
-  animation: riseIn 560ms var(--ease-out) var(--d, 0ms) both;
+  animation: riseIn 500ms var(--ease-out) var(--d, 0ms) both;
 }
 @keyframes riseIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .deal {
-  animation: dealCard 620ms var(--ease-spring) var(--d, 0ms) both;
+  animation: dealCard 560ms var(--ease-out) var(--d, 0ms) both;
 }
 @keyframes dealCard {
-  from { opacity: 0; transform: translateY(24px) scale(0.96) rotate(var(--r0, 0deg)); }
-  to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  from { opacity: 0; transform: translate3d(0, 20px, 0) scale3d(0.97, 0.97, 1) rotate(var(--r0, 0deg)); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg); }
 }
-.slide-l { animation: slideL 360ms var(--ease-out) both; }
-.slide-r { animation: slideR 360ms var(--ease-out) both; }
-@keyframes slideL { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes slideR { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+.slide-l { animation: slideL 340ms var(--ease-out) both; }
+.slide-r { animation: slideR 340ms var(--ease-out) both; }
+@keyframes slideL { from { opacity: 0; transform: translate3d(20px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes slideR { from { opacity: 0; transform: translate3d(-20px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
 /* Tactile ink spark burst on tick / payment */
 .spark {
@@ -1615,11 +1555,12 @@ html[data-theme="dark"] .tile:hover {
   border-radius: 99px;
   pointer-events: none;
   z-index: 120;
-  animation: sparkFly 640ms var(--ease-out) forwards;
+  will-change: transform, opacity;
+  animation: sparkFly 600ms var(--ease-out) forwards;
 }
 @keyframes sparkFly {
-  0% { opacity: 1; transform: translate(0, 0) rotate(var(--a)) scale(1); }
-  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--a)) scale(0.2); }
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--a)) scale3d(1, 1, 1); }
+  100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--a)) scale3d(0.2, 0.2, 1); }
 }
 
 .no-anim .rise,
@@ -1649,12 +1590,25 @@ html[data-theme="dark"] .tile:hover {
 <!-- Opening Hallmark Card-Deal Splash -->
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-box">
-    <div class="empty-fan" style="margin-bottom:0">
-      <div class="fan-sheet"><i></i><i style="width:72%"></i><i style="width:55%"></i><b></b></div>
-      <div class="fan-sheet"><i></i><i style="width:82%"></i><i style="width:60%"></i><b></b></div>
-      <div class="fan-sheet"><i></i><i style="width:68%"></i><i style="width:50%"></i><b></b></div>
-    </div>
-    <div class="splash-mark"><span>/</span>tuition</div>
+    <svg class="splash-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect width="64" height="64" rx="15" fill="#0F0F0E"/>
+      <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" stroke="#262624" stroke-width="1.5"/>
+      <g transform="translate(1.5 -0.4)">
+        <g transform="rotate(-14.5 27 33)"><rect x="13" y="14" width="27" height="35" rx="4.5" fill="#232321" stroke="#3D3D38" stroke-width="1.35"/></g>
+        <g transform="rotate(-6.8 31 32)"><rect x="17" y="13" width="28" height="36" rx="4.5" fill="#FC4C02"/></g>
+        <rect x="21" y="13" width="29" height="37" rx="4.5" fill="#FAFAF9"/>
+        <rect x="26" y="19" width="12.5" height="3.2" rx="1.6" fill="#0F0F0E"/>
+        <circle cx="42.9" cy="20.6" r="2.1" fill="#FC4C02"/>
+        <rect x="26" y="25.9" width="19" height="1.3" rx="0.65" fill="#E2E2DC"/>
+        <rect x="26" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+        <rect x="33" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+        <rect x="40" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+        <rect x="26" y="38.5" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+        <rect x="33" y="38.5" width="5" height="5" rx="1.4" fill="#FC4C02"/>
+        <rect x="40" y="38.5" width="5" height="5" rx="1.4" fill="#E4E4DE"/>
+      </g>
+    </svg>
+    <div class="splash-mark"><i>/</i>tuition</div>
     <p class="mute mono" style="font-size:0.78rem">preparing class cycles &amp; ledger</p>
     <div class="splash-bar"><i></i></div>
   </div>
@@ -1665,7 +1619,25 @@ html[data-theme="dark"] .tile:hover {
   <div class="topbar-inner">
     <div style="display:flex;align-items:center;min-width:0">
       <button type="button" class="brand" id="brand-home" aria-label="Tuition Entry Home">
-        <span class="brand-slash">/</span>tuition
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="15" fill="#0F0F0E"/>
+          <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" stroke="#262624" stroke-width="1.5"/>
+          <g transform="translate(1.5 -0.4)">
+            <g transform="rotate(-14.5 27 33)"><rect x="13" y="14" width="27" height="35" rx="4.5" fill="#232321" stroke="#3D3D38" stroke-width="1.35"/></g>
+            <g transform="rotate(-6.8 31 32)"><rect x="17" y="13" width="28" height="36" rx="4.5" fill="#FC4C02"/></g>
+            <rect x="21" y="13" width="29" height="37" rx="4.5" fill="#FAFAF9"/>
+            <rect x="26" y="19" width="12.5" height="3.2" rx="1.6" fill="#0F0F0E"/>
+            <circle cx="42.9" cy="20.6" r="2.1" fill="#FC4C02"/>
+            <rect x="26" y="25.9" width="19" height="1.3" rx="0.65" fill="#E2E2DC"/>
+            <rect x="26" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+            <rect x="33" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+            <rect x="40" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+            <rect x="26" y="38.5" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+            <rect x="33" y="38.5" width="5" height="5" rx="1.4" fill="#FC4C02"/>
+            <rect x="40" y="38.5" width="5" height="5" rx="1.4" fill="#E4E4DE"/>
+          </g>
+        </svg>
+        <span class="brand-word"><i>/</i>tuition</span>
       </button>
       <span class="brand-meta"><span class="live-dot"></span><span id="today"></span></span>
     </div>
@@ -1751,13 +1723,32 @@ html[data-theme="dark"] .tile:hover {
   const ICON_LEFT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
   const ICON_RIGHT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 
-  /* ---------- Scroll progress + Sticky header ---------- */
+  /* ---------- Anti-Zoom Guards (pinch, gesture, ctrl-wheel, double-tap) ---------- */
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
+    document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+  });
+  document.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('touchmove', e => {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('dblclick', e => {
+    if (!e.target.closest('input, select, textarea')) e.preventDefault();
+  }, { passive: false });
+
+  /* ---------- Scroll progress + Sticky header (rAF-throttled) ---------- */
   const topbar = $('#topbar'), scrollRail = $('#scroll-rail');
+  let scrollRaf = null;
   const syncScroll = () => {
-    const y = window.scrollY;
-    topbar.classList.toggle('is-stuck', y > 8);
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    scrollRail.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = null;
+      const y = window.scrollY;
+      topbar.classList.toggle('is-stuck', y > 8);
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollRail.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+    });
   };
   window.addEventListener('scroll', syncScroll, { passive: true });
   syncScroll();
@@ -1828,17 +1819,17 @@ html[data-theme="dark"] .tile:hover {
     clearTimeout(splashTimer);
     const splash = $('#splash');
     const bar = $('.splash-bar > i', splash);
-    const sheets = $$('.fan-sheet', splash);
+    const parts = $$('.splash-emblem, .splash-mark', splash);
     splash.classList.remove('done');
     if (bar) {
       bar.style.animation = 'none';
       void bar.offsetWidth;
       bar.style.animation = '';
     }
-    sheets.forEach(sh => {
-      sh.style.animation = 'none';
-      void sh.offsetWidth;
-      sh.style.animation = '';
+    parts.forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
     });
     splashTimer = setTimeout(() => splash.classList.add('done'), ms);
   };
@@ -1884,7 +1875,6 @@ html[data-theme="dark"] .tile:hover {
   let students = [];
   let loaded = false, busy = false;
   let tab = 'students';
-  let viewMode = 'grid'; // 'grid' | 'deck'
   let studentFilter = 'all'; // 'all' | 'due' | 'today'
   let searchQuery = '';
   let deckIndex = 0;
@@ -2117,14 +2107,23 @@ html[data-theme="dark"] .tile:hover {
     });
   }
 
+  function deckTransform(off, abs, isCenter) {
+    const tx = off * 215;
+    const tz = -abs * 150;
+    const ry = Math.max(-38, Math.min(38, off * -22));
+    const scale = isCenter ? 1 : Math.max(0.76, 1 - abs * 0.08);
+    return `translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale3d(${scale}, ${scale}, 1)`;
+  }
+
   function deckCarousel(list) {
     if (!list.length) return '';
     deckIndex = ((deckIndex % list.length) + list.length) % list.length;
     const total = list.length;
+    const isSingle = total === 1;
     const active = list[deckIndex];
     return `
       <section class="deck-stage deal" style="--d:60ms">
-        <div class="deck-viewport" id="deck-viewport" role="region" aria-label="3D Student Deck Carousel">
+        <div class="deck-viewport${isSingle ? ' is-single' : ''}" id="deck-viewport" role="region" aria-label="3D Student Deck Carousel">
           <div class="deck-track" id="deck-track">
             ${list.map((s, i) => {
               let off = i - deckIndex;
@@ -2132,17 +2131,13 @@ html[data-theme="dark"] .tile:hover {
               if (off < -total / 2) off += total;
               const abs = Math.abs(off);
               const isCenter = off === 0;
-              const tx = off * 215;
-              const tz = -abs * 150;
-              const ry = Math.max(-38, Math.min(38, off * -22));
-              const op = abs > 2 ? 0 : 1 - abs * 0.28;
-              const scale = isCenter ? 1 : Math.max(0.76, 1 - abs * 0.08);
+              const op = abs > 2 ? 0 : Math.max(0, 1 - abs * 0.28);
               const c = current(s), n = classes(s).slice(c * SIZE).length, owed = dues(s)[0], last = classes(s).at(-1), done = isTodayDone(s);
               const cyRows = classes(s).slice(c * SIZE, (c + 1) * SIZE);
               const sm = d => new Date(d + 'T12:00').toLocaleDateString('en-IN', { month: 'short' }).toUpperCase();
               const cySpan = cyRows.length ? (sm(cyRows[0].d) === sm(cyRows.at(-1).d) ? sm(cyRows[0].d) : `${sm(cyRows[0].d)}–${sm(cyRows.at(-1).d)}`) : sm(now().d);
               return `
-                <article class="deck-card ${isCenter ? 'is-center' : ''}" data-deckidx="${i}" style="transform:translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale});opacity:${op};z-index:${10 - abs};pointer-events:${abs > 2 ? 'none' : 'auto'}">
+                <article class="deck-card ${isCenter ? 'is-center' : ''}" data-deckidx="${i}" style="transform:${deckTransform(off, abs, isCenter)};opacity:${op};z-index:${10 - Math.round(abs)};pointer-events:${abs > 2 ? 'none' : 'auto'}">
                   <div class="row" style="align-items:flex-start">
                     <div style="min-width:0;flex:1">
                       <div class="deck-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">CYCLE ${pad(c + 1)} · ${esc(cySpan)}</div>
@@ -2167,12 +2162,12 @@ html[data-theme="dark"] .tile:hover {
           </div>
         </div>
         <div class="deck-controls">
-          <button type="button" class="deck-arrow" data-deckmove="-1" aria-label="Previous student">${ICON_LEFT}</button>
+          <button type="button" class="deck-arrow" data-deckmove="-1" aria-label="Previous student"${isSingle ? ' disabled' : ''}>${ICON_LEFT}</button>
           <div class="deck-label">
             <strong>${esc(active.name)}</strong>
-            <span>${deckIndex + 1} of ${total} · drag or use arrows</span>
+            <span>${isSingle ? '1 of 1' : `${deckIndex + 1} of ${total} · drag or use arrows`}</span>
           </div>
-          <button type="button" class="deck-arrow" data-deckmove="1" aria-label="Next student">${ICON_RIGHT}</button>
+          <button type="button" class="deck-arrow" data-deckmove="1" aria-label="Next student"${isSingle ? ' disabled' : ''}>${ICON_RIGHT}</button>
         </div>
       </section>`;
   }
@@ -2236,12 +2231,6 @@ html[data-theme="dark"] .tile:hover {
               <input id="search-input" type="search" value="${esc(searchQuery)}" placeholder="Find student..." aria-label="Search students">
             </div>` : ''}
         </div>
-        ${list.length > 1 ? `
-          <div class="seg" data-seg="viewmode" role="tablist" aria-label="Layout mode">
-            <div class="seg-thumb"></div>
-            <button type="button" role="tab" class="${viewMode === 'grid' ? 'active' : ''}" data-view="grid">Grid</button>
-            <button type="button" role="tab" class="${viewMode === 'deck' ? 'active' : ''}" data-view="deck">Deck 3D</button>
-          </div>` : ''}
       </div>` : '';
 
     if (!students.length) {
@@ -2267,40 +2256,7 @@ html[data-theme="dark"] .tile:hover {
         </section>`;
     }
 
-    const content = viewMode === 'deck' && list.length > 1
-      ? deckCarousel(list)
-      : `<div class="tiles">${list.map((s, idx) => {
-          const c = current(s), n = classes(s).slice(c * SIZE).length, last = classes(s).at(-1), done = isTodayDone(s);
-          const owed = dues(s)[0], isPaidCur = !!paid(s, c);
-          const rot = idx % 2 === 0 ? '-1.4deg' : '1.4deg';
-          return `
-            <article class="tile deal ${owed !== undefined ? 'is-due' : n >= SIZE && isPaidCur ? 'is-complete' : ''}" style="--d:${Math.min(idx * 48, 360)}ms;--r0:${rot}">
-              <div class="tile-head">
-                <button type="button" class="tile-name" data-open="${esc(s.id)}">${esc(s.name)}<span class="tile-arrow" aria-hidden="true">↗</span></button>
-                ${owed !== undefined
-                  ? `<span class="chip chip--bad"><span class="chip-dot"></span>Due</span>`
-                  : isPaidCur
-                    ? `<span class="chip chip--ok"><span class="chip-dot"></span>Paid</span>`
-                    : `<span class="chip chip--mono">C${c + 1}</span>`}
-              </div>
-              <div class="tile-count">
-                <div class="big-num">${n}<small>/ ${SIZE}</small></div>
-                <span class="tile-pct">${SIZE - n} left</span>
-              </div>
-              ${renderMatrix(s, c, n, isPaidCur)}
-              <div class="tile-meta">
-                <span>${esc(months(s, c))}</span>
-                <span>${last ? `Last class ${dmy(last.d)} · ${time(last.t)}` : 'No classes recorded yet'}</span>
-                ${owed !== undefined ? `<span class="due-text" style="font-weight:500">Fees due: ${esc(months(s, owed))}</span>` : ''}
-              </div>
-              <div class="tile-foot">
-                ${owed !== undefined ? `<a class="btn btn--wa btn--sm btn--block" href="${esc(waLink(s, owed))}" target="_blank" rel="noopener">WhatsApp fee reminder</a>` : ''}
-                <button type="button" class="btn btn--block ${done ? '' : 'btn--ink'}" data-tick="${esc(s.id)}">${done ? '✓ Logged today · Add another' : 'Mark class today'}</button>
-              </div>
-            </article>`;
-        }).join('')}</div>`;
-
-    return `${hero}${addBar}${toolbar}${content}`;
+    return `${hero}${addBar}${toolbar}${deckCarousel(list)}`;
   }
 
   function feesView() {
@@ -2668,7 +2624,15 @@ html[data-theme="dark"] .tile:hover {
     syncDock();
     requestAnimationFrame(() => {
       $$('.seg', app).forEach(seg => syncThumb(seg, '.seg-thumb', 'button', seg.dataset.seg || null));
-      if (!isSearching && !opts.noAnim) animateCounters(app);
+      if (!isSearching && !opts.noAnim) {
+        animateCounters(app);
+      } else {
+        $$('[data-count]', app).forEach(el => {
+          const val = Number(el.dataset.count);
+          el.textContent = el.dataset.fmt === 'money' ? money(val) : String(val);
+          el.dataset.prev = String(val);
+        });
+      }
     });
     if (restoreSearch !== null) {
       const si = $('#search-input');
@@ -2679,28 +2643,33 @@ html[data-theme="dark"] .tile:hover {
     if (lastTicked) setTimeout(() => { lastTicked = null; }, 650);
   }
 
-  /* ---------- Interactive 3D Pointer Tilt on Student Cards ---------- */
-  app.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const tile = e.target.closest('.tile');
-    if (!tile) return;
-    const r = tile.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    tile.style.setProperty('--mx', `${px * 100}%`);
-    tile.style.setProperty('--my', `${py * 100}%`);
-    const rx = (0.5 - py) * 4.5;
-    const ry = (px - 0.5) * 4.5;
-    tile.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
-  });
-  app.addEventListener('pointerout', e => {
-    const tile = e.target.closest('.tile');
-    if (tile && !tile.contains(e.relatedTarget)) {
-      tile.style.transform = '';
-    }
-  });
+  /* ---------- Smooth 3D Deck Positioning & Live Pointer Drag ---------- */
+  function applyDeckFrame(shift = 0, isDragging = false) {
+    const list = filteredStudents();
+    const total = list.length;
+    if (!total) return;
+    const cards = $$('.deck-card', app);
+    if (cards.length !== total) return;
+    cards.forEach((card, i) => {
+      let off = i - deckIndex + shift;
+      if (off > total / 2) off -= total;
+      if (off < -total / 2) off += total;
+      const abs = Math.abs(off);
+      const isCenter = Math.round(off) === 0;
+      const op = abs > 2.2 ? 0 : Math.max(0, 1 - abs * 0.28);
+      card.classList.toggle('is-dragging', isDragging);
+      card.classList.toggle('is-center', !isDragging ? off === 0 : abs < 0.5);
+      card.style.transform = deckTransform(off, abs, isCenter && !isDragging ? true : abs < 0.5);
+      card.style.opacity = String(op);
+      card.style.zIndex = String(10 - Math.round(abs));
+      card.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+      if (!isDragging) {
+        const openBtn = $('button[data-open]', card);
+        if (openBtn) openBtn.classList.toggle('btn--ink', off === 0);
+      }
+    });
+  }
 
-  /* ---------- In-place 3D Deck Rotation (Smooth 60fps CSS transition) ---------- */
   function moveDeck(nextIndex) {
     const list = filteredStudents();
     const total = list.length;
@@ -2708,47 +2677,90 @@ html[data-theme="dark"] .tile:hover {
     deckIndex = ((nextIndex % total) + total) % total;
     const cards = $$('.deck-card', app);
     if (cards.length !== total) { render({ noAnim: true }); return; }
-    cards.forEach((card, i) => {
-      let off = i - deckIndex;
-      if (off > total / 2) off -= total;
-      if (off < -total / 2) off += total;
-      const abs = Math.abs(off);
-      const isCenter = off === 0;
-      const tx = off * 215;
-      const tz = -abs * 150;
-      const ry = Math.max(-38, Math.min(38, off * -22));
-      const op = abs > 2 ? 0 : 1 - abs * 0.28;
-      const scale = isCenter ? 1 : Math.max(0.76, 1 - abs * 0.08);
-      card.classList.toggle('is-center', isCenter);
-      card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
-      card.style.opacity = String(op);
-      card.style.zIndex = String(10 - abs);
-      card.style.pointerEvents = abs > 2 ? 'none' : 'auto';
-      const openBtn = $('button[data-open]', card);
-      if (openBtn) openBtn.classList.toggle('btn--ink', isCenter);
-    });
+    applyDeckFrame(0, false);
     const lblStrong = $('.deck-label strong', app);
     const lblSpan = $('.deck-label span', app);
     if (lblStrong) lblStrong.textContent = list[deckIndex].name;
     if (lblSpan) lblSpan.textContent = `${deckIndex + 1} of ${total} · drag or use arrows`;
   }
 
-  /* ---------- Interactive Drag Swipe on 3D Deck ---------- */
-  let deckDragX = null;
+  /* ---------- Live rAF Drag Swipe & Flick on 3D Deck ---------- */
+  let dragState = null; // { id, startX, lastX, lastT, vx, moved, raf, pendingDx }
+  let suppressDeckClick = false;
+  let wheelLock = 0;
+
   app.addEventListener('pointerdown', e => {
-    if (e.target.closest('#deck-viewport') && !e.target.closest('button')) {
-      deckDragX = e.clientX;
+    const vp = e.target.closest('#deck-viewport');
+    if (!vp || e.target.closest('button') || e.target.closest('a')) return;
+    const total = filteredStudents().length;
+    if (total < 2) return;
+    if (dragState) return;
+    dragState = {
+      id: e.pointerId,
+      startX: e.clientX,
+      lastX: e.clientX,
+      lastT: performance.now(),
+      vx: 0,
+      moved: false,
+      raf: null,
+      pendingDx: 0
+    };
+    vp.setPointerCapture?.(e.pointerId);
+  });
+
+  app.addEventListener('pointermove', e => {
+    if (!dragState || e.pointerId !== dragState.id) return;
+    const nowT = performance.now();
+    const dt = Math.max(8, nowT - dragState.lastT);
+    const dx = e.clientX - dragState.startX;
+    dragState.vx = (e.clientX - dragState.lastX) / dt;
+    dragState.lastX = e.clientX;
+    dragState.lastT = nowT;
+    if (Math.abs(dx) > 6) dragState.moved = true;
+    dragState.pendingDx = dx;
+    if (!dragState.raf) {
+      dragState.raf = requestAnimationFrame(() => {
+        if (!dragState) return;
+        dragState.raf = null;
+        const shift = Math.max(-1.15, Math.min(1.15, dragState.pendingDx / 215));
+        applyDeckFrame(shift, true);
+      });
     }
   });
-  app.addEventListener('pointerup', e => {
-    if (deckDragX === null) return;
-    const dx = e.clientX - deckDragX;
-    deckDragX = null;
-    if (Math.abs(dx) > 42) {
-      moveDeck(deckIndex + (dx < 0 ? 1 : -1));
+
+  const finishDrag = (e, canceled = false) => {
+    if (!dragState || (e && e.pointerId !== dragState.id)) return;
+    if (dragState.raf) cancelAnimationFrame(dragState.raf);
+    const dx = dragState.pendingDx;
+    const vx = dragState.vx;
+    const moved = dragState.moved;
+    dragState = null;
+    if (moved) {
+      suppressDeckClick = true;
+      setTimeout(() => { suppressDeckClick = false; }, 120);
     }
-  });
-  app.addEventListener('pointercancel', () => { deckDragX = null; });
+    if (!canceled && (Math.abs(dx) > 48 || Math.abs(vx) > 0.38)) {
+      const step = (dx !== 0 ? dx : vx) < 0 ? 1 : -1;
+      moveDeck(deckIndex + step);
+    } else {
+      applyDeckFrame(0, false);
+    }
+  };
+  app.addEventListener('pointerup', e => finishDrag(e, false));
+  app.addEventListener('pointercancel', e => finishDrag(e, true));
+
+  /* Smooth horizontal trackpad swipe inside Deck 3D viewport */
+  app.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) return;
+    if (!e.target.closest('#deck-viewport')) return;
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 18) return;
+    if (filteredStudents().length < 2) return;
+    e.preventDefault();
+    const ts = performance.now();
+    if (ts < wheelLock) return;
+    wheelLock = ts + 320;
+    moveDeck(deckIndex + (e.deltaX > 0 ? 1 : -1));
+  }, { passive: false });
 
   /* ---------- Keyboard Shortcuts ---------- */
   window.addEventListener('keydown', e => {
@@ -2757,7 +2769,7 @@ html[data-theme="dark"] .tile:hover {
       if (edit !== null) { edit = null; confirmDay = false; render(); }
       else if (open !== null) { open = null; confirmDelStudent = false; render(); }
     }
-    if (!open && tab === 'students' && viewMode === 'deck') {
+    if (!open && tab === 'students') {
       if (e.key === 'ArrowRight') moveDeck(deckIndex + 1);
       if (e.key === 'ArrowLeft') moveDeck(deckIndex - 1);
     }
@@ -2800,7 +2812,7 @@ html[data-theme="dark"] .tile:hover {
     persist(demo);
     students = demo;
     tab = 'students';
-    toast('Loaded 4 sample students — tap any card or Deck 3D!');
+    toast('Loaded 4 sample students — swipe, drag, or tap any card!');
     render();
   }
 
@@ -2808,6 +2820,7 @@ html[data-theme="dark"] .tile:hover {
   app.addEventListener('click', async e => {
     const deckCard = e.target.closest('.deck-card');
     if (deckCard && !e.target.closest('button') && !e.target.closest('a')) {
+      if (suppressDeckClick) return;
       const i = Number(deckCard.dataset.deckidx);
       if (i !== deckIndex) { moveDeck(i); return; }
     }
@@ -2818,7 +2831,6 @@ html[data-theme="dark"] .tile:hover {
     if (b.hasAttribute('data-demo')) { loadSampleData(); burst(b); return; }
     if (b.hasAttribute('data-resetfilter')) { studentFilter = 'all'; searchQuery = ''; render(); return; }
     if (b.dataset.filter) { studentFilter = b.dataset.filter; deckIndex = 0; render(); return; }
-    if (b.dataset.view) { viewMode = b.dataset.view; render(); return; }
     if (b.dataset.deckmove) { moveDeck(deckIndex + Number(b.dataset.deckmove)); return; }
     if (b.dataset.sec) { sec = b.dataset.sec; edit = null; editPay = false; confirmDay = false; confirmDelStudent = false; render(); return; }
 
@@ -2910,7 +2922,8 @@ html[data-theme="dark"] .tile:hover {
       cycle = Math.max(0, Math.ceil(nextClasses.length / SIZE) - 1);
       lastTicked = { id: s.id, idx: nextIdx };
       burst(b);
-      await save({ ...s, classes: nextClasses });
+      const saved = await save({ ...s, classes: nextClasses }, true);
+      if (saved) render({ noAnim: true });
       toast(`Logged ${s.name} — ${(nextIdx % SIZE) + 1}/${SIZE}`);
       return;
     }
