@@ -1,8 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0F0F0E"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14" stroke="#262624" stroke-width="1.5"/>
-  <path d="M24 47L33 17" stroke="#FC4C02" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M34 45V21" stroke="#F5F5F3" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M29 27H42" stroke="#F5F5F3" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="46.5" cy="43.5" r="5" fill="#1F9D55"/>
+  <!-- Editorial ink badge -->
+  <rect width="64" height="64" rx="15" fill="#0F0F0E"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" stroke="#262624" stroke-width="1.5"/>
+
+  <g transform="translate(1.5 -0.4)">
+    <!-- Stacked 3D deck: rear graphite card -->
+    <g transform="rotate(-14.5 27 33)">
+      <rect x="13" y="14" width="27" height="35" rx="4.5" fill="#232321" stroke="#3D3D38" stroke-width="1.35"/>
+    </g>
+
+    <!-- Stacked 3D deck: signal vermilion divider card -->
+    <g transform="rotate(-6.8 31 32)">
+      <rect x="17" y="13" width="28" height="36" rx="4.5" fill="#FC4C02"/>
+    </g>
+
+    <!-- Front warm-paper ledger card -->
+    <rect x="21" y="13" width="29" height="37" rx="4.5" fill="#FAFAF9"/>
+
+    <!-- Header bar & active dot aligned cleanly to 26..45 -->
+    <rect x="26" y="19" width="12.5" height="3.2" rx="1.6" fill="#0F0F0E"/>
+    <circle cx="42.9" cy="20.6" r="2.1" fill="#FC4C02"/>
+
+    <!-- Crisp architectural rule aligned to 26..45 -->
+    <rect x="26" y="25.9" width="19" height="1.3" rx="0.65" fill="#E2E2DC"/>
+
+    <!-- Signature attendance ledger slot grid (3 × 2) -->
+    <rect x="26" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+    <rect x="33" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+    <rect x="40" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+
+    <rect x="26" y="38.5" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
+    <rect x="33" y="38.5" width="5" height="5" rx="1.4" fill="#FC4C02"/>
+    <rect x="40" y="38.5" width="5" height="5" rx="1.4" fill="#E4E4DE"/>
+  </g>
 </svg>
