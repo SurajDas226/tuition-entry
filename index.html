@@ -1482,29 +1482,22 @@ label.field {
   gap: 18px;
   text-align: center;
 }
-.splash-emblem {
-  width: 68px;
-  height: 68px;
-  display: block;
-  border-radius: 16px;
-  box-shadow: var(--shadow-2);
-  animation: emblemIn 640ms var(--ease-out) both;
-}
-@keyframes emblemIn {
-  from { opacity: 0; transform: translate3d(0, 14px, 0) scale3d(0.9, 0.9, 1); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
-}
 .splash-mark {
-  font: 500 2.45rem/1 var(--font-brand);
+  font: 500 2.6rem/1 var(--font-brand);
   letter-spacing: -0.03em;
   color: var(--ink);
   display: inline-flex;
   align-items: baseline;
-  animation: riseIn 560ms var(--ease-out) 60ms both;
+  animation: riseIn 620ms var(--ease-out) both;
 }
-.splash-mark i {
-  font-style: normal;
+.splash-mark span {
   color: var(--accent);
+  display: inline-block;
+  animation: slashSpin 680ms var(--ease-spring) 80ms both;
+}
+@keyframes slashSpin {
+  from { opacity: 0; transform: translateY(-16px) rotate(-32deg) scale(0.6); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
 }
 .splash-bar {
   width: 100%;
@@ -1519,11 +1512,11 @@ label.field {
   height: 100%;
   background: var(--accent);
   transform-origin: left center;
-  transform: scaleX(0.06);
+  transform: scaleX(0.08);
   will-change: transform;
-  animation: sweep 820ms var(--ease-out) forwards;
+  animation: sweep 880ms var(--ease-out) forwards;
 }
-@keyframes sweep { from { transform: scaleX(0.06); } to { transform: scaleX(1); } }
+@keyframes sweep { from { transform: scaleX(0.08); } to { transform: scaleX(1); } }
 
 /* =========================================================
    ENTRANCE & DIRECTIONAL ANIMATIONS (GPU-COMPOSITED)
@@ -1590,25 +1583,12 @@ label.field {
 <!-- Opening Hallmark Card-Deal Splash -->
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-box">
-    <svg class="splash-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect width="64" height="64" rx="15" fill="#0F0F0E"/>
-      <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" stroke="#262624" stroke-width="1.5"/>
-      <g transform="translate(1.5 -0.4)">
-        <g transform="rotate(-14.5 27 33)"><rect x="13" y="14" width="27" height="35" rx="4.5" fill="#232321" stroke="#3D3D38" stroke-width="1.35"/></g>
-        <g transform="rotate(-6.8 31 32)"><rect x="17" y="13" width="28" height="36" rx="4.5" fill="#FC4C02"/></g>
-        <rect x="21" y="13" width="29" height="37" rx="4.5" fill="#FAFAF9"/>
-        <rect x="26" y="19" width="12.5" height="3.2" rx="1.6" fill="#0F0F0E"/>
-        <circle cx="42.9" cy="20.6" r="2.1" fill="#FC4C02"/>
-        <rect x="26" y="25.9" width="19" height="1.3" rx="0.65" fill="#E2E2DC"/>
-        <rect x="26" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
-        <rect x="33" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
-        <rect x="40" y="31" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
-        <rect x="26" y="38.5" width="5" height="5" rx="1.4" fill="#0F0F0E"/>
-        <rect x="33" y="38.5" width="5" height="5" rx="1.4" fill="#FC4C02"/>
-        <rect x="40" y="38.5" width="5" height="5" rx="1.4" fill="#E4E4DE"/>
-      </g>
-    </svg>
-    <div class="splash-mark"><i>/</i>tuition</div>
+    <div class="empty-fan" style="margin-bottom:0">
+      <div class="fan-sheet"><i></i><i style="width:72%"></i><i style="width:55%"></i><b></b></div>
+      <div class="fan-sheet"><i></i><i style="width:82%"></i><i style="width:60%"></i><b></b></div>
+      <div class="fan-sheet"><i></i><i style="width:68%"></i><i style="width:50%"></i><b></b></div>
+    </div>
+    <div class="splash-mark"><span>/</span>tuition</div>
     <p class="mute mono" style="font-size:0.78rem">preparing class cycles &amp; ledger</p>
     <div class="splash-bar"><i></i></div>
   </div>
@@ -1819,17 +1799,17 @@ label.field {
     clearTimeout(splashTimer);
     const splash = $('#splash');
     const bar = $('.splash-bar > i', splash);
-    const parts = $$('.splash-emblem, .splash-mark', splash);
+    const sheets = $$('.fan-sheet', splash);
     splash.classList.remove('done');
     if (bar) {
       bar.style.animation = 'none';
       void bar.offsetWidth;
       bar.style.animation = '';
     }
-    parts.forEach(el => {
-      el.style.animation = 'none';
-      void el.offsetWidth;
-      el.style.animation = '';
+    sheets.forEach(sh => {
+      sh.style.animation = 'none';
+      void sh.offsetWidth;
+      sh.style.animation = '';
     });
     splashTimer = setTimeout(() => splash.classList.add('done'), ms);
   };
